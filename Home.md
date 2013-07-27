@@ -1,12 +1,12 @@
 # LokiJS
 
-## overview
-Document oriented javascript db, in mongodb fashion
+## Overview
+LokiJS is a document oriented javascript database, somewhat similar to MongoDB. It supports indexing, querying and filtering of data collections. 
+### Roadmap
 
-supports indexing, querying/ filtering
+1. support of transactions
+2. map reduce
+3. remote synchronisation
 
-future support of transactions / map reduce
+## Example usage
 
-## example usage
-
-... tbd
