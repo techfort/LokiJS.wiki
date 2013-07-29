@@ -25,3 +25,8 @@ You can declare map and reduce functions to retrieve aggregate data from your da
 
 ## Example usage
 
+Creating the db:
+
+```javascript
+var db = new loki('Example');
+```
