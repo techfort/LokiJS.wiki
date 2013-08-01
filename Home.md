@@ -25,6 +25,8 @@ You can declare map and reduce functions to retrieve aggregate data from your da
 
 ## Example usage
 
+If you're working in a node.js environment, run `npm install lokijs` and make sure to call `var loki = require('lokijs')`
+ 
 Creating the db:
 
 ```javascript
