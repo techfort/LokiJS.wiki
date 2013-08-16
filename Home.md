@@ -43,12 +43,12 @@ Note that indexes and transactional flag are optional parameters.
 
 Add a bunch of users in the database:
 ```javascript
-var odin = users.document( { name : 'odin', email: 'odin.soap@lokijs.org', age: 38 } );
-var thor = users.document( { name : 'thor', email : 'thor.soap@lokijs.org', age: 25 } );
-var stan = users.document( { name : 'stan', email : 'stan.soap@lokijs.org', age: 29 } );
-var oliver = users.document( { name : 'oliver', email : 'oliver.soap@lokijs.org', age: 31 } );
-var hector = users.document( { name : 'hector', email : 'hector.soap@lokijs.org', age: 15} );
-var achilles = users.document( { name : 'achilles', email : 'achilles.soap@lokijs.org', age: 31 } );
+var odin = users.insert( { name : 'odin', email: 'odin.soap@lokijs.org', age: 38 } );
+var thor = users.insert( { name : 'thor', email : 'thor.soap@lokijs.org', age: 25 } );
+var stan = users.insert( { name : 'stan', email : 'stan.soap@lokijs.org', age: 29 } );
+var oliver = users.insert( { name : 'oliver', email : 'oliver.soap@lokijs.org', age: 31 } );
+var hector = users.insert( { name : 'hector', email : 'hector.soap@lokijs.org', age: 15} );
+var achilles = users.insert( { name : 'achilles', email : 'achilles.soap@lokijs.org', age: 31 } );
 ```
 
 Operate an update:
