@@ -2,8 +2,11 @@
 
 ## Overview
 LokiJS is a document oriented javascript database, somewhat similar to MongoDB. 
+This is only an overview, for full documentation refer to [lokijs.org](http://lokijs.org).
+
 It supports indexing, querying and filtering of data collections. 
 LokiJS also supports more advanced features such as mapReduce, transactions and lets you implement custom remote synchronization to save data to a server (or a local file on mobile).
+Persistence to disk is already implemented for CommonJS environment such as nodejs, on a mobile you just have to request the filesystem and pass lokijs's `serialize()` as content.
 
 ## Features
 
@@ -39,7 +42,7 @@ Create a collection, specifying name, Type, index fields and whether the collect
 var users = db.addCollection('users','User', ['email'], true);
 ```
 
-Note that indexes and transactional flag are optional parameters.
+Note that indexes and transactional flag are optional parameters. Transactions in LokiJS simply allow you to run operations and automatically restore the database to the stage it was before the beginning of the transaction if an error occurred. 
 
 Add a bunch of users in the database:
 ```javascript
