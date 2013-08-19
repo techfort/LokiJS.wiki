@@ -9,11 +9,11 @@ LokiJS also supports more advanced features such as mapReduce, transactions and 
 
 ### 1. Document oriented
 
-Javascript "speaks" JSON, so data is stored in as JSON objects.
+Data is stored in as javascript objects, serialized to JSON for disk persistence.
 
 ### 2. Indexing
 
-You can specify indexes to speed searches on certain object properties.
+You can specify indexes to speed searches on certain object properties. The 'id' field is automatically indexed and uses binary search algorithm to avoid slower for(;;) loops
 
 ### 3. Views
 
@@ -71,4 +71,33 @@ function aCustomFilter(obj){
 // test the filters
 var result = users.view(ageView);
 var anotherResult = users.view(aCustomFilter);
+
+// you can also store the view, without running it but for later usage
+users.storeView('ageView', ageView);
+// then
+users.view('ageView');
+```
+
+Map Reduce (live example on [lokijs.org](http://lokijs.org/#/demo) ):
+
+```javascript
+function getDuration( obj ){
+  return obj.complete ? null : obj.duration;
+}
+
+
+function getAverage( array ){
+  var cumulator = 0;
+  var i = array.length >>> 0;
+  var actual = 0;
+  while(i--){
+    if(array[i] != null){
+      cumulator += array[i];
+      actual++;
+    }
+  }
+  return ( cumulator / actual).toFixed(2);
+}
+
+var avgDuration = todos.mapReduce( getDuration, getAverage );
 ```
