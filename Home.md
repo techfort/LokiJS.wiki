@@ -8,6 +8,8 @@ It supports indexing, querying and filtering of data collections.
 LokiJS also supports more advanced features such as mapReduce, transactions and lets you implement custom remote synchronization to save data to a server (or a local file on mobile).
 Persistence to disk is already implemented for CommonJS environment such as nodejs, on a mobile you just have to request the filesystem and pass lokijs's `serialize()` as content.
 
+In a browser or mobile environment you only need to include build/lokijs.min.js
+
 ## Features
 
 ### 1. Document oriented
