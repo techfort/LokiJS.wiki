@@ -109,7 +109,7 @@ var avgDuration = todos.mapReduce( getDuration, getAverage );
 
 Querying via method chaining : 
 
-'''
+```
 users.chain()
   .find({'age':{'$gt': 25}})
   .where(function(obj){ return obj.name.indexOf("in") != -1 })
@@ -118,4 +118,4 @@ users.chain()
   .limit(10)
   .data()
 
-'''
+```
