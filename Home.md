@@ -106,3 +106,16 @@ function getAverage( array ){
 
 var avgDuration = todos.mapReduce( getDuration, getAverage );
 ```
+
+Querying via method chaining : 
+
+'''
+users.chain()
+  .find({'age':{'$gt': 25}})
+  .where(function(obj){ return obj.name.indexOf("in") != -1 })
+  .simplesort("age")
+  .offset(50)
+  .limit(10)
+  .data()
+
+'''
