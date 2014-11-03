@@ -41,7 +41,7 @@ var db = new loki('Example');
 Create a collection, specifying name, Type, index fields and whether the collection is transactional:
 
 ```javascript
-var users = db.addCollection('users','User', ['email'], true);
+var users = db.addCollection('users', ['email'], true);
 ```
 
 Note that indexes and transactional flag are optional parameters. Transactions in LokiJS simply allow you to run operations and automatically restore the database to the stage it was before the beginning of the transaction if an error occurred. 
