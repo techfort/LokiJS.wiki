@@ -74,8 +74,8 @@ function aCustomFilter(obj){
 }
 
 // test the filters
-var result = users.view(ageView);
-var anotherResult = users.view(aCustomFilter);
+var result = users.where(ageView);
+var anotherResult = users.where(aCustomFilter);  
 
 // you can also store the view, without running it but for later usage
 users.storeView('ageView', ageView);
