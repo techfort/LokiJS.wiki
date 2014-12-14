@@ -4,12 +4,18 @@ In LokiJS version 1.1 we have made several enhancements to provide more refined 
 So LokiJS now supports three primary persistenceMethods : _filesystem, localstorage, and indexeddb_.  If you do not provide any configuration of this, we will fallback to environment detection, using _filesystem_ for node/cordova and _localstorage_ for browser environment.  
 
 # Description of lokiIndexedAdapter
-Since LokiJS is an in-memory database, persistence is mostly appropriate for saving the entire database as a single serialized string.  So for our implementation of an indexeddb adapter we have chosen an App/Key/Value approach which essentially turns indexeddb into an enhanced key/value database.  Advantages include larger storage limits over localstorage, and a catalog based approach where you can store many databases, grouped by an 'App' context.  IndexedDB storage is provided per-domain and on any given domain you might be running several web 'apps' each with its own database(s), so this structure allows for expandibility.  Note : the 'App' context is an conceptual separation, not a security partition.
+Since LokiJS is an in-memory database, persistence is mostly appropriate for saving the entire database as a single serialized string.  So for our implementation of an indexeddb adapter we have chosen an App/Key/Value approach which essentially turns indexeddb into an enhanced key/value database.  Advantages include larger storage limits over localstorage, and a catalog based approach where you can store many databases, grouped by an 'App' context.  IndexedDB storage is provided per-domain and on any given domain you might be running several web 'apps' each with its own database(s), so this structure allows for expandibility.
+> _**Note : the 'App' context is an conceptual separation, not a security partition. Security is partitioned per-domain within client storage.**_
 
 ### Simple Example of using lokiIndexedAdapter (for browser environments) :
 ``` 
-    var idbAdapter = new lokiIndexedAdapter('finance');
-    var db = new loki('test', { adapter: idbAdapter });
+<script src="scripts/lokijs/lokijs.js"></script>
+<script src="scripts/lokijs/lokiIndexedAdapter.js"></script>
+```
+...
+```
+var idbAdapter = new lokiIndexedAdapter('finance');
+var db = new loki('test', { adapter: idbAdapter });
 ```
 
 Note the 'finance' in this case represents an 'App' context and the 'test' designates the key (or database name).
