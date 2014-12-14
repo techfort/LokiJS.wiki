@@ -1,9 +1,9 @@
-## Overview
+# Overview
 In LokiJS version 1.1 we have made several enhancements to provide more refined persistence options.  We added indexeddb support (via new adapter interface), added autosave and autoload options, and allow explicit specification of persistenceMethod (with fallback to older environment detection if not provided).
 
 So LokiJS now supports three primary persistenceMethods : _filesystem, localstorage, and indexeddb_.  If you do not provide any configuration of this, we will fallback to environment detection, using _filesystem_ for node/cordova and _localstorage_ for browser environment.  
 
-## Description of lokiIndexedAdapter
+# Description of lokiIndexedAdapter
 Since LokiJS is an in-memory database, persistence is mostly appropriate for saving the entire database as a single serialized string.  So for our implementation of an indexeddb adapter we have chosen an App/Key/Value approach which essentially turns indexeddb into an enhanced key/value database.  Advantages include larger storage limits over localstorage, and a catalog based approach where you can store many databases, grouped by an 'App' context.  IndexedDB storage is provided per-domain and on any given domain you might be running several web 'apps' each with its own database(s), so this structure allows for expandibility.  Note : the 'App' context is an conceptual separation, not a security partition.
 
 ### Simple Example of using lokiIndexedAdapter (for browser environments) :
@@ -14,7 +14,7 @@ Since LokiJS is an in-memory database, persistence is mostly appropriate for sav
 
 Note the 'finance' in this case represents an 'App' context and the 'test' designates the key (or database name).
 
-## Complete control of persistenceMethod 
+# Complete control of persistenceMethod 
 If you are using the indexeddb adapter or just wish to explicitly specify which persistenceMethod (fs, localstorage, indexeddb) to use you can specify that in loki constructor options as well : 
     var db = new loki('test', { persistenceMethod: 'adapter', adapter: myAdapter });
 This is currently optional and unnecessary since specifying an adapter automatically assumes persistence method of 'adapter', but this 'persistenceMethod' option exists for future override of default persistence Method.
@@ -52,4 +52,57 @@ LokiJS now supports automatic saving at user defined intervals, configured via l
         db.addCollection('entries');
       }
     }
+```
+# Minimal adapter interface
+Since a persistence adapter is registered with loki, loki can call it within saveDatabase() and loadDatabase().  All other adapter functionality is for the benefit of the user, directly calling the adapter.  As such if you want to create your own adapter, the minimum interface you need your adapter class to provide is : 
+```
+loadDatabase(dbname, callback);
+```
+and
+```
+saveDatabase(dbname, dbstring, callback);
+```
+# Loki Indexed adapter interface
+In addition to core loadDatabase and saveDatabase methods, the loki Indexed adapter provides the ability to getDatabaseList (for the current app context), deleteDatabase, and getCatalogSummary to retrieve unfiltered list of app/keys along with the size in database.  (Note sizes reported may not be Unicode sizes so effective 'size' it may consume might be double that amount as indexeddb saves in Unicode).  The loki indexed adapter also is console-friendly... even though indexeddb is highly asynchronous, relying on callbacks, you can omit callbacks for many of its methods and will log results to console instead.  This makes experimenting, diagnosing, and maintenance of loki catalog easier to learn and inspect.
+
+### Full Examples of using loki indexed adapter
+```
+  // SAVE : will save App/Key/Val as 'finance'/'test'/{serializedDb}
+  // if appContect ('finance' in this example) is omitted, 'loki' will be used
+  var idbAdapter = new lokiIndexedAdapter('finance');
+  var db = new loki('test', { adapter: idbAdapter });
+  var coll = db.addCollection('testColl');
+  coll.insert({test: 'val'});
+  db.saveDatabase();  // could pass callback if needed for async complete
+
+  // LOAD
+  var idbAdapter = new lokiIndexedAdapter('finance');
+  var db = new loki('test', { adapter: idbAdapter });
+  db.loadDatabase(function(result) {
+    console.log('done');
+  });
+
+  // GET DATABASE LIST
+  var idbAdapter = new lokiIndexedAdapter('finance');
+  idbAdapter.getDatabaseList(function(result) {
+    // result is array of string names for that appcontext ('finance')
+    result.forEach(function(str) {
+      console.log(str);
+    });
+  });
+  
+  // DELETE DATABASE
+  var idbAdapter = new lokiIndexedAdapter('finance');
+  idbAdapter.deleteDatabase('test'); // delete 'finance'/'test' value from catalog
+
+```
+
+### Examples of using loki Indexed adapter from console
+```
+  // CONSOLE USAGE : if using from console for management/diagnostic, here are a few examples :
+  var adapter = new lokiIndexedAdapter('loki');  // or whatever appContext you want to use
+  adapter.getDatabaseList(); // with no callback passed, this method will log results to console
+  adapter.saveDatabase('UserDatabase', JSON.stringify(myDb));
+  adapter.loadDatabase('UserDatabase'); // will log the serialized db to console
+  adapter.deleteDatabase('UserDatabase');
 ```
