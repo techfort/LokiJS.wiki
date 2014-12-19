@@ -1,5 +1,7 @@
 # Contribution guidelines
 
+First of all thank you for contributing.
+
 ## Overview
 We try our best to adhere to the [airbnb](https://github.com/airbnb/javascript/blob/master/README.md) javascript style guidelines.
 
