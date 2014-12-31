@@ -5,4 +5,4 @@
 3. [1.1 Upgrade Guide](https://github.com/techfort/LokiJS/wiki/1.0--to-1.1-Upgrade-Notes-and-Guide)
 4. [Changes API](https://github.com/techfort/LokiJS/wiki/Changes-API)
 5. [Persistence and Adapters](https://github.com/techfort/LokiJS/wiki/LokiJS-persistence-and-adapters)
-6. [Constribution Guidelines](https://github.com/techfort/LokiJS/wiki/Contribution-guidelines)
+6. [Contribution Guidelines](https://github.com/techfort/LokiJS/wiki/Contribution-guidelines)
