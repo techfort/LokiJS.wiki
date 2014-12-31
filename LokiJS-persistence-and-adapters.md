@@ -103,6 +103,16 @@ In addition to core loadDatabase and saveDatabase methods, the loki Indexed adap
   var idbAdapter = new lokiIndexedAdapter('finance');
   idbAdapter.deleteDatabase('test'); // delete 'finance'/'test' value from catalog
 
+  // SUMMARY
+  var idbAdapter = new lokiIndexedAdapter('finance');
+  idbAdapter.getCatalogSummary(function(entries) {
+    entries.forEach(function(obj) {
+      console.log("app : " + obj.app);
+      console.log("key : " + obj.key);
+      console.log("size : " + obj.size);
+    });
+  });
+
 ```
 
 ### Examples of using loki Indexed adapter from console
@@ -113,4 +123,5 @@ In addition to core loadDatabase and saveDatabase methods, the loki Indexed adap
   adapter.saveDatabase('UserDatabase', JSON.stringify(myDb));
   adapter.loadDatabase('UserDatabase'); // will log the serialized db to console
   adapter.deleteDatabase('UserDatabase');
+  adapter.getCatalogSummary(); // gets list of all keys along with their sizes
 ```
