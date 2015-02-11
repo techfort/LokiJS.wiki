@@ -41,7 +41,7 @@ var db = new loki('Example');
 Create a collection, specifying name, Type, index fields and whether the collection is transactional:
 
 ```javascript
-var users = db.addCollection('users', { indices: 'email' });
+var users = db.addCollection('users', { indices: ['email'] });
 ```
 
 Note that indexes and transactional flag are optional parameters. Transactions in LokiJS simply allow you to run operations and automatically restore the database to the stage it was before the beginning of the transaction if an error occurred. 
@@ -61,6 +61,21 @@ Operate an update:
 stan.name = 'Stan Laurel';
 // update object (this really only syncs the index)
 users.update(stan);
+```
+
+DynamicViews (recommended approach):
+```javascript
+var dv = users.addDynamicView('a_complex_view');
+dv.applyWhere(function aCustomFilter(obj){
+  return obj.name.length  < 5 && obj.age > 30;
+});
+//view the data
+dv.data();
+
+// apply some changes
+users.insert({ name: 'ratatosk', email: 'rata@tosk.r', age: 10320 });
+// behold the dynamicview updating itself by inspecting the data
+console.log(dv.data());
 ```
 
 Create views:
