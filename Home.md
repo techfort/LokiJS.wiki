@@ -42,6 +42,7 @@ Create a collection, specifying name, Type, index fields and whether the collect
 
 ```javascript
 var users = db.addCollection('users', { indices: ['email'] });
+// not that indices can be a single string or an array of strings
 ```
 
 Note that indexes and transactional flag are optional parameters. Transactions in LokiJS simply allow you to run operations and automatically restore the database to the stage it was before the beginning of the transaction if an error occurred. 
