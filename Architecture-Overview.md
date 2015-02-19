@@ -1,6 +1,6 @@
 From the start, lokijs has attempted to leverage familiarity with the mongo db api to create a fast, lightweight, in-memory database, with no library dependencies that can run and persist anywhere.
 
-As Loki has evolved, it has expanded on its core Mongo similarities while also augmenting those capabilities with a versatile Fluent API interface for constructing queries, as well as a dynamic view interface for keeping live views of queries. 
+As Loki has evolved, it has kept and expanded on its core Mongo similarities while also augmenting that feature set with a versatile Fluent API interface for constructing queries, as well as a dynamic view interface for keeping live views of queries.  Each of these interfaces work together to provide an interface which allows powerful and fast querying and transformation capabilities.
 
 ## 'Find' - Core Mongo capability
 Lokijs currently implements following mongo functions with simplified options :
@@ -24,7 +24,7 @@ Lokijs also currently implements the following find() operators :
 ## 'Where' Filter functions
 Lokijs also supports the use of javscript filter functions to allow the user the ability to cover complicated edge case queries which may not neatly fit into the mongo query structure.  These 'where()' functions are not serialized along with the database so employing them requires the user to ensure to maintain and provide to lokijs to execute as needed. Any 'where' filter functions you utilize will also not be able to utilize any collection indexes.
 
-# High level Loki architecture :
+# Loki Class structure :
 
 ### Event Emitter
 This allows internal and external notification of internal events.  As actions are performed with the loki database, these events allow the means to monitor, manage or extend functionality of these internal processes.  Database, Collection, and DynamicView currently inherit and implement this Event Emitter functionality.
