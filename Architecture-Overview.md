@@ -19,7 +19,8 @@ Lokijs has also always supported the use of javscript filter functions to allow 
 
 # High level Loki architecture :
 
-### Event Emitter - allows internal and external notification of internal events.  As actions are performed with the loki database, these events allow the means to monitor, manage or extend functionality of these internal processes.  Database, Collection, and DynamicView currently inherit and implement this Event Emitter functionality.
+### Event Emitter
+This allows internal and external notification of internal events.  As actions are performed with the loki database, these events allow the means to monitor, manage or extend functionality of these internal processes.  Database, Collection, and DynamicView currently inherit and implement this Event Emitter functionality.
 
 ### Database
 The primary entry point for dealing with Lokijs, this class hosts all others and acts to create, manage, and serialize the database as a single entity.
