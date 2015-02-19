@@ -2,20 +2,27 @@ From the start, lokijs has attempted to leverage familiarity with the mongo db a
 
 As Loki has evolved, it has expanded on its core Mongo similarities while also augmenting those capabilities with a versatile Fluent API interface for constructing queries, as well as a dynamic view interface for keeping live views of queries. 
 
-## Core Mongo capability
+## 'Find' - Core Mongo capability
 Lokijs currently implements following mongo functions with simplified options :
-ensureIndex()
-insert()
-update()
-delete()
-find()
-findOne()
+* find()
+* findOne()
+* ensureIndex()
+* insert()
+* update()
+* delete()
 
-Lokijs also currently implements the following find operators :
-$eq, $gt, $gte, $lt, $lte, $ne, $regex, $in, $contains, $and, $or
+Lokijs also currently implements the following find() operators :
+* $eq. $ne
+* $gt, $gte
+* $lt, $lte
+* $in
+* $contains
+* $regex
+* $and
+* $or
 
 ## 'Where' Filter functions
-Lokijs has also always supported the use of javscript filter functions to allow the user the ability to cover complicated edge case queries which may not neatly fit into the mongo query structure.  These 'where()' functions are not serialized along with the database so employing them requires the user to ensure to maintain and provide to lokijs to execute as needed. Any 'where' filter functions you utilize will also not be able to utilize any collection indexes.
+Lokijs also supports the use of javscript filter functions to allow the user the ability to cover complicated edge case queries which may not neatly fit into the mongo query structure.  These 'where()' functions are not serialized along with the database so employing them requires the user to ensure to maintain and provide to lokijs to execute as needed. Any 'where' filter functions you utilize will also not be able to utilize any collection indexes.
 
 # High level Loki architecture :
 
