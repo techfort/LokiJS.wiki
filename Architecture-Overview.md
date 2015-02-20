@@ -22,24 +22,24 @@ Lokijs also currently implements the following find() operators :
 * $or
 
 ## 'Where' Filter functions
-Lokijs also supports the use of javscript filter functions to allow the user the ability to cover complicated edge case queries which may not neatly fit into the mongo query structure.  These 'where()' functions are not serialized along with the database so employing them requires the user to ensure to maintain and provide to lokijs to execute as needed. Any 'where' filter functions you utilize will also not be able to utilize any collection indexes.
+Lokijs also supports the use of javscript filter functions.  These filter functions allow the user to cover complicated edge case queries which may not neatly fit into the mongo query structure.  These 'where()' filters are not able to utilize any collection indexes and if applied to a DynamicView, they will not be serialized along with the database. 
 
 # Loki Class structure :
 
 ### Event Emitter
-This allows internal and external notification of internal events.  As actions are performed with the loki database, these events allow the means to monitor, manage or extend functionality of these internal processes.  Database, Collection, and DynamicView currently inherit and implement this Event Emitter functionality.
+This allows internal and external notification of internal events.  As actions are performed within the loki database, these events provide the means to monitor, manage or extend the functionality of these internal processes.  Loki's Database, Collection, and DynamicView classes currently inherit and implement this Event Emitter functionality.
 
 ### Database
 The primary entry point for dealing with Lokijs, this class hosts all others and acts to create, manage, and serialize the database as a single entity.
 
 ###Collection
-This entity maintains all of its documents internally and provides 'core' api interface to those documents.  Indexes are maintained, documents are added, updated and removed, meta is generated, objects cloned, changes are optionally tracked, and events established.  Collections also provide the core document querying capabilities via find() and where().  
+This is the most important class in Loki, as it maintains all of the documents internally and provides a 'Core API' interface to those documents for querying and document management.  Indexes are maintained, documents are added, updated and removed, meta info is generated, objects cloned, changes are optionally tracked, events established, and documents queried.  
 
 ###Resultset
-This entity primarily establishes a 'state' for queries. Internally, this state is represented as a filtered set of indices to documents of a specific collection. For multi-criteria or complex set query operations, the resultset can set up more complicated query pipelines and even makes those available to collection core api.
+This entity primarily establishes a 'state' for queries. Internally, this state is represented as a filtered set of indices to documents of a specific collection.  Resulsets allow mixing mongo filters with filter functions, allowing sorting, limit/offset, query branching, map/reduce, and bulk removal capabilities.  The 'result' of this is the capability to establish complicated query and transformation pipelines. 
 
 ###DynamicView
-What the Resultset lacks is its dependence on static database state.  Resultset is meant to perform instant action to obtain results or modify the database within the context of its current state.   DynamicView attempts to allow the complex query pipelines (established via resultset), to remain valid thoughout the volatile life of database modifications.
+What the Resultset lacks is its dependence on static database state.  Resultset is meant to perform instant action to obtain results or modify the database within the context of its current state.   The DynamicView class attempts to allow query pipelines to remain up-to-date as documents are added, updated, and removed.  By default, its internal resultset will be kept up to date (index set)... if you choose a persistent option during creation, it will keep the actual documents in an internal document array set.
 
 ###Persistence Adapters
 This adapter interface establishes a plug-in system for persisting the database to different storage mechanisms (such as indexedDB). Primarily intended for application to any variety of key/value data stores. 
