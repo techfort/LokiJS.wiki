@@ -42,7 +42,7 @@ This entity primarily establishes a 'state' for queries. Internally, this state 
 What the Resultset lacks is its dependence on static database state.  Resultset is meant to perform instant action to obtain results or modify the database within the context of its current state.   The DynamicView class attempts to allow query pipelines to remain up-to-date as documents are added, updated, and removed.  By default, its internal resultset will be kept up to date (index set)... if you choose a persistent option during creation, it will keep the actual documents in an internal document array set.
 
 ###Persistence Adapters
-This adapter interface establishes a plug-in system for persisting the database to different storage mechanisms (such as indexedDB). Primarily intended for application to any variety of key/value data stores. 
+Loki natively supports filesystem and localStorage within its primary loki.js source file.  To support other storage mechanisms we have created a simple persistence adapter interface.  Loki provides an indexedDB adapter (lokiIndexedAdapter.js) which implements this adapter interface but adapters can be written for a wide variety of storage methods.  Since LokiJS is an in-memory database, it lends itself most to key/value database stores.  This interface may be expanded upon in the future for more granular database or collection level access.
 
 ###Autosave Timer
 An option exists for you to pass into the loki constructor, to perform automatic, periodic database saves (provided changes are pending).  This timer may evolve into a scheduler for other tasks in the future.
