@@ -5,18 +5,18 @@ So LokiJS now supports three primary persistenceMethods : _filesystem ('fs'), 'l
 
 IndexedDB support is now provided as an implementation of a new 'adapter interface'. This new adapter interface (described in detail later), allows for future adaptation to any number of datasources.  Adapters may potentially be written for key/value stores like redis, jxcore memory store, custom web services/databases, or even websql (most likely to function as a key/value store).  This will hopefully allow loki to be adapted to environments where many loki clients can share a common data store.  
 
-# Description of lokiIndexedAdapter
+# Description of LokiIndexedAdapter
 Since LokiJS is an in-memory database, persistence is mostly appropriate for saving the entire database as a single serialized string.  So for our implementation of an indexeddb adapter we have chosen an App/Key/Value catalog approach which essentially turns indexeddb into an enhanced key/value database.  Advantages include larger storage limits over localstorage, and a catalog based approach where you can store many databases, grouped by an 'App' context.  Since indexedDB storage is provided 'per-domain', and on any given domain you might be running several web 'apps' each with its own database(s), this structure allows for organization and expandibility.
 > _**Note : the 'App' context is an conceptual separation, not a security partition. Security is provided by your web browser, partitioned per-domain within client storage in the browser/system.**_
 
 ### Simple Example of using lokiIndexedAdapter (for browser environments) :
 ```javascript
 <script src="scripts/lokijs/lokijs.js"></script>
-<script src="scripts/lokijs/lokiIndexedAdapter.js"></script>
+<script src="scripts/lokijs/loki-indexed-adapter.js"></script>
 ```
 ...
 ```javascript
-var idbAdapter = new lokiIndexedAdapter('finance');
+var idbAdapter = new LokiIndexedAdapter('finance');
 var db = new loki('test', { adapter: idbAdapter });
 ```
 
@@ -32,7 +32,7 @@ LokiJS now supports automatic saving at user defined intervals, configured via l
 
 ### Autosave example
 ```javascript
-    var idbAdapter = new lokiIndexedAdapter('loki');
+    var idbAdapter = new LokiIndexedAdapter('loki');
     var db = new loki('test', 
       {
         autosave: true, 
@@ -84,14 +84,14 @@ In addition to core loadDatabase and saveDatabase methods, the loki Indexed adap
   db.saveDatabase();  // could pass callback if needed for async complete
 
   // LOAD
-  var idbAdapter = new lokiIndexedAdapter('finance');
+  var idbAdapter = new LokiIndexedAdapter('finance');
   var db = new loki('test', { adapter: idbAdapter });
   db.loadDatabase({}, function(result) {
     console.log('done');
   });
 
   // GET DATABASE LIST
-  var idbAdapter = new lokiIndexedAdapter('finance');
+  var idbAdapter = new LokiIndexedAdapter('finance');
   idbAdapter.getDatabaseList(function(result) {
     // result is array of string names for that appcontext ('finance')
     result.forEach(function(str) {
@@ -100,11 +100,11 @@ In addition to core loadDatabase and saveDatabase methods, the loki Indexed adap
   });
   
   // DELETE DATABASE
-  var idbAdapter = new lokiIndexedAdapter('finance');
+  var idbAdapter = new LokiIndexedAdapter('finance');
   idbAdapter.deleteDatabase('test'); // delete 'finance'/'test' value from catalog
 
   // SUMMARY
-  var idbAdapter = new lokiIndexedAdapter('finance');
+  var idbAdapter = new LokiIndexedAdapter('finance');
   idbAdapter.getCatalogSummary(function(entries) {
     entries.forEach(function(obj) {
       console.log("app : " + obj.app);
@@ -118,7 +118,7 @@ In addition to core loadDatabase and saveDatabase methods, the loki Indexed adap
 ### Examples of using loki Indexed adapter from console
 ```javascript
   // CONSOLE USAGE : if using from console for management/diagnostic, here are a few examples :
-  var adapter = new lokiIndexedAdapter('loki');  // or whatever appContext you want to use
+  var adapter = new LokiIndexedAdapter('loki');  // or whatever appContext you want to use
   adapter.getDatabaseList(); // with no callback passed, this method will log results to console
   adapter.saveDatabase('UserDatabase', JSON.stringify(myDb));
   adapter.loadDatabase('UserDatabase'); // will log the serialized db to console
