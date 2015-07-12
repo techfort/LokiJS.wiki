@@ -9,7 +9,7 @@ IndexedDB support is now provided as an implementation of a new 'adapter interfa
 Since LokiJS is an in-memory database, persistence is mostly appropriate for saving the entire database as a single serialized string.  So for our implementation of an indexeddb adapter we have chosen an App/Key/Value catalog approach which essentially turns indexeddb into an enhanced key/value database.  Advantages include larger storage limits over localstorage, and a catalog based approach where you can store many databases, grouped by an 'App' context.  Since indexedDB storage is provided 'per-domain', and on any given domain you might be running several web 'apps' each with its own database(s), this structure allows for organization and expandibility.
 > _**Note : the 'App' context is an conceptual separation, not a security partition. Security is provided by your web browser, partitioned per-domain within client storage in the browser/system.**_
 
-### Simple Example of using lokiIndexedAdapter (for browser environments) :
+### Simple Example of using LokiIndexedAdapter (for browser environments) :
 ```javascript
 <script src="scripts/lokijs/lokijs.js"></script>
 <script src="scripts/lokijs/loki-indexed-adapter.js"></script>
