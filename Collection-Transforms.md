@@ -4,7 +4,21 @@ Collection transforms have been added to allow greater capabilities for portabil
 
 The basic premise behind transforms is to allow converting a Resultset 'chain' process into an object definition of that process.  This data definition can then be optionally named and saved along with the collections, within a  database.
 
-A transform is a (ordered) array of 'step' objects to be executed on collection chain.  These steps may include 'find', 'where', 'simplesort', 'compoundsort', 'sort', 'limit', 'offset', 'map', 'mapReduce', 'eqJoin' operations encoded into objects within a transform.  These transform steps may hardcode their parameters or use a parameter substitution mechanism added for loki transforms.
+A transform is a (ordered) array of 'step' objects to be executed on collection chain.  These steps may include the following types : 
+* 'find'
+* 'where'
+* 'simplesort'
+* 'compoundsort'
+* 'sort'
+* 'limit'
+* 'offset'
+* 'update'
+* 'remove'
+* 'map'
+* 'mapReduce'
+* 'eqJoin' 
+
+These transform steps may hardcode their parameters or use a parameter substitution mechanism added for loki transforms.
 
 A simple, one step loki transform might appear as follows : 
 ```javascript
@@ -145,6 +159,10 @@ var step3 = {
   rightJoinKey: rjk,
   mapFun: myMapFun
 };
+
+var step4 = {
+  type: 'remove'
+}
 ```
 
 ## Adding meta for custom solutions
