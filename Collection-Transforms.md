@@ -1,8 +1,13 @@
 ## Collection transforms
 
-Collection transforms have been added to allow greater capabilities for portability, organization and/or offer a level of dynamism for creation, management, and execution from a user interface.  You should be familiar with lokijs Resultset chaining before expanding into this capability.
+**_The basic premise behind transforms is to allow converting a Resultset 'chain' process into an object definition of that process.  This data definition can then be optionally named and saved along with the collections, within a  database._**
 
-The basic premise behind transforms is to allow converting a Resultset 'chain' process into an object definition of that process.  This data definition can then be optionally named and saved along with the collections, within a  database.
+This might be useful for :  
+* Writing tools which operate on loki databases
+* Allowing user interface to compose queries
+* You might use it for code composition and cleanliness (modify your transform to affect all uses of it).
+* Might be used to transform your data for extraction purposes (to reformat and send to another database) 
+* You can extend most constructs to whatever purpose you might want to mold this feature into
 
 A transform is a (ordered) array of 'step' objects to be executed on collection chain.  These steps may include the following types : 
 * 'find'
