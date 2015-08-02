@@ -45,7 +45,7 @@ $and :
 ```javascript
 // fetch documents matching both sub-expressions
 var results = coll.find({
-  '$any': [
+  '$and': [
     { 
       'Age' : {
         '$gt': 30
@@ -62,7 +62,7 @@ $or :
 ```javascript
 // fetch documents matching any of the sub-expressions
 var results = coll.find({
-  '$any': [
+  '$or: [
     { 
       'Age' : {
         '$gte': '40'
