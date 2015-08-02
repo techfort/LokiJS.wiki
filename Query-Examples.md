@@ -1,9 +1,12 @@
 Loki JS supports several paths for querying the database.  These generally fall into 'find' and 'where' categories.  
 
-'Where' queries leverage javascript functions to filter data.  This is the slowest but most versatile method for filtering documents in a collection.
+### 'Where' queries
+These queries leverage javascript functions to filter data.  This is the slowest but most versatile method for filtering documents in a collection.  
 
-'Find' queries are based on subset of mongo query syntax.  This method is capable of utilizing indexes and when used with Collection Transforms or Dynamic Views, these filters can be saved into the database itself.  This is the preferred method for querying a Loki database.  Query everything (or filter as much as you can) with find queries, and use 'where' filtering if there are edge cases which find does not support (or does not support yet).
+### 'Find' queries
+Find queries are based on subset of mongo query syntax.  This method is capable of utilizing indexes and when used with Collection Transforms or Dynamic Views, these filters can be saved into the database itself.  This is the preferred method for querying a Loki database.  Query everything (or filter as much as you can) with find queries, and use 'where' filtering if there are edge cases which find does not support (or does not support yet).
 
+### 'Find' Operators
 The primary operators currently supported are : 
 
 * $eq - filter for document(s) with property of (exact) equality
@@ -18,3 +21,56 @@ The primary operators currently supported are :
 * $contains - filter for document(s) with property containing the provided value
 * $and - filter for documents which meet all nested subexpressions
 * $or - filter for documents which meet any of the nested subexpressions
+
+### Features which support 'find' queries
+These operators can be used to compose find filter objects which can be used within : 
+* Collection find()
+* Collection findOne()
+* (chained) Resultset find()
+* Collection Transforms
+* DynamicView applyFind()
+
+Examples of using 'find' queries : 
+
+$eq : 
+```javascript
+// explicit
+var results = coll.find({'Name': { '$eq' : 'Odin' }});
+
+// implicit
+results = coll.find({'Name': 'Odin'});
+```
+
+$any : 
+```javascript
+// fetch documents matching both sub-expressions
+var results = coll.find({
+  '$any': [
+    { 
+      'Age' : {
+        '$gt': 30
+      }
+    },
+    {
+      'Name' : 'Thor'
+    }
+  ]
+});
+```
+
+$or : 
+```javascript
+// fetch documents matching any of the sub-expressions
+var results = coll.find({
+  '$any': [
+    { 
+      'Age' : {
+        '$gte': '40'
+      }
+    },
+    {
+      'Name' : 'Thor'
+    }
+  ]
+});
+```
