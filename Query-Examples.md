@@ -41,6 +41,8 @@ var results = coll.find({'Name': { '$eq' : 'Odin' }});
 results = coll.find({'Name': 'Odin'});
 ```
 
+### Composing Nested Queries
+
 $and : 
 ```javascript
 // fetch documents matching both sub-expressions
