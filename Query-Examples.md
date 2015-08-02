@@ -41,7 +41,7 @@ var results = coll.find({'Name': { '$eq' : 'Odin' }});
 results = coll.find({'Name': 'Odin'});
 ```
 
-$any : 
+$and : 
 ```javascript
 // fetch documents matching both sub-expressions
 var results = coll.find({
