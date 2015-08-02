@@ -47,16 +47,13 @@ $and :
 ```javascript
 // fetch documents matching both sub-expressions
 var results = coll.find({
-  '$and': [
-    { 
+  '$and': [{ 
       'Age' : {
         '$gt': 30
       }
-    },
-    {
+    },{
       'Name' : 'Thor'
-    }
-  ]
+    }]
 });
 ```
 
@@ -64,15 +61,12 @@ $or :
 ```javascript
 // fetch documents matching any of the sub-expressions
 var results = coll.find({
-  '$or: [
-    { 
+  '$or: [{ 
       'Age' : {
         '$gte': '40'
       }
-    },
-    {
+    },{
       'Name' : 'Thor'
-    }
-  ]
+    }]
 });
 ```
