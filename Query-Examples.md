@@ -30,15 +30,35 @@ These operators can be used to compose find filter objects which can be used wit
 * Collection Transforms
 * DynamicView applyFind()
 
-Examples of using 'find' queries : 
+### 'Find' Operator Examples : 
 
-$eq : 
+$eq / $ne : 
 ```javascript
 // explicit
 var results = coll.find({'Name': { '$eq' : 'Odin' }});
 
-// implicit
+// implicit (assumes equality operator)
 results = coll.find({'Name': 'Odin'});
+
+// not equal test
+results = coll.find({'legs': { '$ne' : 8 }});
+```
+
+$regex:
+```javascript
+var results = coll.find({'Name': { '$regex' : /din/ }});
+```
+$in:
+```javascript
+// tests for .indexOf !== -1
+// works on strings and arrays
+var results = coll.find({'Name': { '$in' : 'din' });
+```
+
+$contains / $contains Any
+```javascript
+// Need further clarification from those who added these operators or are familiar with them
+// Likely similar to '$in'.
 ```
 
 ### Composing Nested Queries
@@ -61,7 +81,7 @@ $or :
 ```javascript
 // fetch documents matching any of the sub-expressions
 var results = coll.find({
-  '$or: [{ 
+  '$or': [{ 
       'Age' : {
         '$gte': '40'
       }
