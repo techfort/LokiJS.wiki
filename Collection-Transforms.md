@@ -140,7 +140,7 @@ var params = {
 users.chain(tx, params);
 ```
 
-As demonstrated by the above example, we will can the object hierarchy (up to 10 levels deep) and do parameter substation on right hand values which appear to be parameters, which we will then attempt to look up from your params object.  The parameter substitution will replace that string with a value identical to that contained in your params which can be any data type.
+As demonstrated by the above example, we will scan the object hierarchy (up to 10 levels deep) and do parameter substitution on right hand values which appear to be parameters, which we will then attempt to look up from your params object.  The parameter substitution will replace that string with a value identical to that contained in your params which can be any data type.
 
 Certain steps which are multiple parameter require specifically named step properties (other than just type and value).  These are demonstrated below as separate steps which do not necessarily make sense within a single transform : 
 
