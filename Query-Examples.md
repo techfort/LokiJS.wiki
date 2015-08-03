@@ -9,7 +9,7 @@ Find queries are based on subset of mongo query syntax.  This method is capable 
 ### 'Find' Operators
 The primary operators currently supported are : 
 
-* $eq - filter for document(s) with property of (exact) equality
+* $eq - filter for document(s) with property of (strict) equality
 * $gt - filter for document(s) with property greater than provided value
 * $gte - filter for document(s) with property greater or equal to provided value
 * $lt - filter for document(s) with property less than provided value
