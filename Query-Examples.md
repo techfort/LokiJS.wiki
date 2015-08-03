@@ -1,7 +1,22 @@
 Loki JS supports several paths for querying the database.  These generally fall into 'find' and 'where' categories.  
 
 ### 'Where' queries
-These queries leverage javascript functions to filter data.  This is the slowest but most versatile method for filtering documents in a collection.  
+These queries leverage javascript functions to filter data.  This is the slowest but most versatile method for filtering documents in a collection.  Essentially we will test your filter on every document in the collection to see if it should be in the results.
+
+```javascript
+// simple anonymous filter
+var results = coll.where(function(obj) {
+  return obj.legs === 8;
+});
+
+// -or- set up named filter function
+function sleipnirFilter(obj) {
+  return obj.legs === 8;
+}
+
+// and then pass that
+results = coll.where(sleipnirFunction);
+```
 
 ### 'Find' queries
 Find queries are based on subset of mongo query syntax.  This method is capable of utilizing indexes and when used with Collection Transforms or Dynamic Views, these filters can be saved into the database itself.  This is the preferred method for querying a Loki database.  Query everything (or filter as much as you can) with find queries, and use 'where' filtering if there are edge cases which find does not support (or does not support yet).
