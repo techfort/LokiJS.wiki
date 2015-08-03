@@ -16,7 +16,7 @@ The primary operators currently supported are :
 * $lte - filter for document(s) with property less than or equal to provided value
 * $ne - filter for document(s) with property not equal to provided value
 * $regex - filter for document(s) with property matching provided regular expression
-* $in - filter for document(s) with array property containing provided array value
+* $in - filter for document(s) with property matching any of the provided array values.
 * $containsAny - filter for document(s) with property containing any of the provided values
 * $contains - filter for document(s) with property containing the provided value
 * $and - filter for documents which meet all nested subexpressions
