@@ -50,15 +50,29 @@ var results = coll.find({'Name': { '$regex' : /din/ }});
 ```
 $in:
 ```javascript
-// tests for .indexOf !== -1
-// works on strings and arrays
-var results = coll.find({'Name': { '$in' : 'din' });
+var users = db.addCollection("users");
+users.insert({ name : 'odin' });
+users.insert({ name : 'thor' });
+users.insert({ name : 'svafrlami' });
+
+// match users with name in array set ['odin' or 'thor']
+var results = users.find({ 'name' : { '$in' : ['odin', 'thor'] } });
 ```
 
 $contains / $contains Any
 ```javascript
-// Need further clarification from those who added these operators or are familiar with them
-// Likely similar to '$in'.
+var users = db.addCollection("users");
+users.insert({ name : 'odin', weapons : ['gungnir', 'draupnir']});
+users.insert({ name : 'thor', weapons : ['mjolnir']});
+users.insert({ name : 'svafrlami', weapons : ['tyrfing']});
+users.insert({ name : 'arngrim', weapons : ['tyrfing']});
+
+// returns 'svafrlami' and 'arngrim' documents
+var results = users.find({ 'weapons' : { '$contains' : 'tyrfing' } });
+
+// returns 'svafrlami', 'arngrim', and 'thor' documents
+results = users.find({ 'weapons' : { '$containsAny' : ['tyrfing', 'mjolnir'] } });
+
 ```
 
 ### Composing Nested Queries
