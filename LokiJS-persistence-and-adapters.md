@@ -60,7 +60,7 @@ LokiJS now supports automatic saving at user defined intervals, configured via l
       // if database did not exist it will be empty so I will intitialize here
       var coll = db.getCollection('entries');
       if (coll === null) {
-        db.addCollection('entries');
+        coll = db.addCollection('entries');
       }
     }
 ```
