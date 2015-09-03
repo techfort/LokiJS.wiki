@@ -169,6 +169,34 @@ var step4 = {
   type: 'remove'
 }
 ```
+## Support within DynamicViews
+
+You can now use transforms as an extraction method for a DynamicView.  Certain applications might use this to create a DynamicView containing a generalized set of results which can be quickly extracted from in user defined transforms.  This feature is provided within the DynamicView's branchResultset() method.  It can accept raw transforms or named transforms stored at the collection level.
+
+An example of this might look like the following : 
+```javascript
+var db = new loki('test');
+var coll = db.addCollection('mydocs');
+var dv = coll.addDynamicView('myview');
+var tx = [
+  {
+    type: 'offset',
+    value: '[%lktxp]pageStart'
+  },
+  {
+    type: 'limit',
+    value: '[%lktxp]pageSize'
+  }
+];
+coll.addTransform('viewPaging', tx);
+
+// add some records
+
+var results = dv.branchResultset('viewPaging', { pageStart: 10, pageSize: 10 });
+
+```
+
+The important distinction is that branching (and thus your transform results) reflect only the view at the point in time at which you branch.  These transforms are extracts and not used internally to the view.
 
 ## Adding meta for custom solutions
 
