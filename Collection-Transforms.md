@@ -192,7 +192,7 @@ coll.addTransform('viewPaging', tx);
 
 // add some records
 
-var results = dv.branchResultset('viewPaging', { pageStart: 10, pageSize: 10 });
+var results = dv.branchResultset('viewPaging', { pageStart: 10, pageSize: 10 }).data();
 
 ```
 
