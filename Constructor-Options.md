@@ -21,6 +21,7 @@ The possible parameters in the options are:
 - `asyncListeners`: event listeners can be made sync or async
 - `disableChangesApi`: enable/disable the Changes API [wiki page](https://github.com/techfort/LokiJS/wiki/Changes-API)
 - `cloneObjects`: you can force LokiJS to create clone copies of objects instead of using the original objects
+- `autoupdate` : enable/disable the [autoupdate feature](https://github.com/techfort/LokiJS/wiki/Autoupdating-Collections), default = `false` (bool)
 
 ### Added clone object option to specify loki should clone inserted documents
 By default, when you insert and object into a LokiJS database, it refers to your object reference rather than create its own copy.  If you prefer LokiJS clone its own copies you can specify collection level clone option. 
