@@ -159,6 +159,19 @@ The core 'find' and 'where' functionality are two of the main building blocks th
 * eqJoin - Left joining two sets of data. Join keys can be defined or calculated properties
 * transform - at the resultset level, this requires a raw transform array. When beginning a chain, a named or raw transform may be passed in to the chain method.  See 'Collection Transforms' wiki page for more details.
 
+An example making better use of chaining might be the following : 
+
+```javascript
+var results = coll.find({'Age': {'gt':20}})
+                  .where(function(obj) {
+                     return obj.Country.indexOf('FR') === 0;
+                   })
+                  .simplesort('Name')
+                  .offset(100)
+                  .limit(25)
+                  .data();
+```
+
 ### Resultset branching
 Resultsets and their results are not meant to be 'held' around. Those situations usually involve utilitizing Dynamic Views to keep results up-to-date.  You can however temporarily branch a resulset as often as you like, provided that you use the results right away (before any inserts/updates/deletes can occur).  Dynamic views also allows branching results which, in turn, takes its internal resultset and uses this branch to allow you to further query and transform its results without the initial penalty of the already executed filters.
 
