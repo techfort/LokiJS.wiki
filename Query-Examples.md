@@ -165,12 +165,12 @@ Resultsets and their results are not meant to be 'held' around. Those situations
 A simple example of collection branching might appear as follows : 
 ```javascript
 var baseResulset = coll.chain().find({'Age': {'$gte': 40}});
-var branchedResulset = interimResultset.branch();
+var branchedResulset = baseResultset.branch();
 
 var usResults = baseResultset.find({'Country': 'US'}).data();
 var ieResults = branchedResulset.find({'Country': 'IE'}).data();
 ```
-The advantage being if the base resulset query was time consuming, your subsequent branches would not need to incur that common cost.  Branching is typically more useful in large collections or extremely time sensitive applications.
+The advantage being if the base resulset query was time consuming, your subsequent branches would not need to incur that common cost.  Branching is typically more useful in large collections or extremely time sensitive applications.  Retaining the resultset (even when not branching) at various steps can be done to break up a chain into several parts if you need to call data() at various stages in the chain.
 
 ### Strategies for determining which methods to use
 
