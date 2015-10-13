@@ -130,6 +130,48 @@ var results = coll.find({
 });
 ```
 
+### Programmatic query examples
+The following queries return the same results : 
+```javascript
+// Core collection 'find' method
+var results = coll.find({'Age': {'$gte': 40}});
+
+// Resultset chaining
+results = coll.chain().find({'Age': {'$gte': 40}}).data();
+
+// Core collection 'where' method
+results = coll.where(function(obj) {
+	return obj.Age >= 40;
+});
+```
+### Resultset chaining
+The core 'find' and 'where' functionality are two of the main building blocks that Resultset chaining allows you to build from.  Other methods available include : 
+* limit - allows limiting the results to a specific document count.
+* offset - allows skipping the first number of documents from the results.
+* branch - useful for splitting a query path into multiple branches.
+* simplesort - just pass a property name and your resulset will be sorted by this.
+* sort - allows you to provide your own comparison function to sort the resultset with.
+* compoundsort - allows you sort based on multiple properties in ascending or descending order.
+* update - used to run an update operation (javascript function) on all documents currently in the resultset.
+* remove - removes all document objects which are currently in resultset from collection (as well as resultset)
+* map - maps into a new anonymous collection, provide this with a map function
+* mapReduce - allows you to specify both a map function and a reduce function on the current resultset data.
+* eqJoin - Left joining two sets of data. Join keys can be defined or calculated properties
+* transform - at the resultset level, this requires a raw transform array. When beginning a chain, a named or raw transform may be passed in to the chain method.  See 'Collection Transforms' wiki page for more details.
+
+### Resultset branching
+Resultsets and their results are not meant to be 'held' around. Those situations usually involve utilitizing Dynamic Views to keep results up-to-date.  You can however temporarily branch a resulset as often as you like, provided that you use the results right away (before any inserts/updates/deletes can occur).  Dynamic views also allows branching results which, in turn, takes its internal resultset and uses this branch to allow you to further query and transform its results without the initial penalty of the already executed filters.
+
+A simple example of collection branching might appear as follows : 
+```javascript
+var baseResulset = coll.chain().find({'Age': {'$gte': 40}});
+var branchedResulset = interimResultset.branch();
+
+var usResults = baseResultset.find({'Country': 'US'}).data();
+var ieResults = branchedResulset.find({'Country': 'IE'}).data();
+```
+The advantage being if the base resulset query was time consuming, your subsequent branches would not need to incur that common cost.  Branching is typically more useful in large collections or extremely time sensitive applications.
+
 ### Strategies for determining which methods to use
 
 Wherever possible, use 'Find' queries over 'Where' queries.  'Find' queries are able to utilize indexes if they are applied and are relevant to your query.
