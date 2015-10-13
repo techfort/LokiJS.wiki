@@ -170,7 +170,9 @@ var branchedResulset = baseResultset.branch();
 var usResults = baseResultset.find({'Country': 'US'}).data();
 var ieResults = branchedResulset.find({'Country': 'IE'}).data();
 ```
-The advantage being if the base resulset query was time consuming, your subsequent branches would not need to incur that common cost.  Branching is typically more useful in large collections or extremely time sensitive applications.  Retaining the resultset (even when not branching) can be done to break up a chain into several parts if you need to examine data() or document counts at various stages in the chain.
+The advantage being if the base resulset query was time consuming, your subsequent branches would not need to incur that common cost.  Branching is typically more useful in large collections or extremely time sensitive applications.  
+
+Retaining the resultset (even when not branching) can be done to break up a chain into several parts if you need to examine data() or document counts at various stages in the chain.
 
 ### Strategies for determining which methods to use
 
