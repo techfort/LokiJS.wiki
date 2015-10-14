@@ -16,7 +16,7 @@ Dynamic Views behave similarly to resultsets in that you want to utilize an inde
 
 ```javascript
   var userview = users.addDynamicView("over30");
-  userview.applyFind(queryObj);
+  userview.applyFind({'Age': {'$gte':30}});
 
   // at any time later you can grab the latest view results
   var results = userview.data();
