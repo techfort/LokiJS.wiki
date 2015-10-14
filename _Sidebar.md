@@ -7,5 +7,5 @@
 5. [Persistence and Adapters](https://github.com/techfort/LokiJS/wiki/LokiJS-persistence-and-adapters)
 6. [Collection Transforms](https://github.com/techfort/LokiJS/wiki/Collection-Transforms)
 7. [Autoupdating Collections](https://github.com/techfort/LokiJS/wiki/Autoupdating-Collections)
-8. [Angular Integration](https://github.com/techfort/LokiJS/wiki/Angular-Integration)
+8. [Angular Service (Lokiwork)](https://github.com/techfort/LokiJS/wiki/Lokiwork---LokiJS-Angular-Service)
 9. [Contribution Guidelines](https://github.com/techfort/LokiJS/wiki/Contribution-guidelines)
