@@ -60,7 +60,7 @@ Lokiwork.updateCurrentDoc(name, value);
 
 Lokiwork.deleteCurrentDoc();
 
-    Lokiwork.deleteCurrentDoc();`
+    Lokiwork.deleteCurrentDoc();
 
 Lokiwork.getDoc(dbName, collName, docName);
 
