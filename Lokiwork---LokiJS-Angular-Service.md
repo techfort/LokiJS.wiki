@@ -22,7 +22,7 @@ View the Plunker demo [here](http://plnkr.co/3H1kgFKWsr341zsWLZvp).
 `angular.module('app',['lokijs']);`
 
 ###Configure database template:
-I might call this file -> `json_locations.js` and you can create several. 
+I might call this file -> `json_locations.js` Note: each one has to be called, json1, json2, json3, etc as shown in the following: 
 ````
 app.constant(
 	'json1', 
@@ -129,9 +129,6 @@ A lot of the above commands may not be necessary if you are implementing a stati
 
 ###Notes:
 - If you delete a database it's recreated the next time the app is restarted and on the first query because it will see the angular json file and recreate it (it won't overwrite existing though).  If you want to permanantly remove a database, then you have to also remove the angular json file.  This is perfect, because on a mobile device the user may have local storage wiped, no problem, because the next time they boot up the databases will all be recreated.
-- Each angular json file has to be titled, "json1", "json2" for the next one, "json3", etc.
-- in the json file, "db" title has to be spelled exactly "db"
-- in the json file, "collection" title has to be spelled exactly "collection"
 - Since Lokijs is generating all of the database content it should be 100% compatible with native Lokijs commands not listed here but found on the office website shown below.
 
 
