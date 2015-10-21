@@ -81,6 +81,8 @@ results = coll.find({'Name': { '$regex': 'din' }});
 // or pass in [pattern, options] string array
 results = coll.find({'Name': { '$regex': ['din', 'i'] }});
 ```
+> _If using regex operator within a named transform or dynamic view filter, it is best to use the latter two examples since raw regex does not seems to serialize/deserialize well._
+
 $in:
 ```javascript
 var users = db.addCollection("users");
