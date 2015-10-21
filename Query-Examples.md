@@ -72,7 +72,14 @@ results = coll.find({'legs': { '$ne' : 8 }});
 
 $regex:
 ```javascript
+// pass in raw regex
 var results = coll.find({'Name': { '$regex' : /din/ }});
+
+// or pass in string pattern only
+results = coll.find({'Name': { '$regex': 'din' }});
+
+// or pass in [pattern, options] string array
+results = coll.find({'Name': { '$regex': ['din', 'i'] }});
 ```
 $in:
 ```javascript
