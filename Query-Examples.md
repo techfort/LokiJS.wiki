@@ -44,6 +44,7 @@ The primary operators currently supported are :
 * $in - filter for document(s) with property matching any of the provided array values.
 * $containsAny - filter for document(s) with property containing any of the provided values
 * $contains - filter for document(s) with property containing the provided value
+* $containsNone - filter for documents(s) with property containing none of the provided values
 * $and - filter for documents which meet all nested subexpressions
 * $or - filter for documents which meet any of the nested subexpressions
 
@@ -84,7 +85,7 @@ users.insert({ name : 'svafrlami' });
 var results = users.find({ 'name' : { '$in' : ['odin', 'thor'] } });
 ```
 
-$contains / $contains Any
+$contains / $containsAny / $containsNone
 ```javascript
 var users = db.addCollection("users");
 users.insert({ name : 'odin', weapons : ['gungnir', 'draupnir']});
@@ -98,6 +99,8 @@ var results = users.find({ 'weapons' : { '$contains' : 'tyrfing' } });
 // returns 'svafrlami', 'arngrim', and 'thor' documents
 results = users.find({ 'weapons' : { '$containsAny' : ['tyrfing', 'mjolnir'] } });
 
+// returns 'svafrlami' and 'arngrim'
+results = users.find({ 'weapons' : { '$containsNone' : ['gungnir', 'mjolnir'] } });
 ```
 
 ### Composing Nested Queries
