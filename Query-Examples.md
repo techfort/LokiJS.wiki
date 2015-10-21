@@ -42,8 +42,8 @@ The primary operators currently supported are :
 * $ne - filter for document(s) with property not equal to provided value
 * $regex - filter for document(s) with property matching provided regular expression
 * $in - filter for document(s) with property matching any of the provided array values.
-* $containsAny - filter for document(s) with property containing any of the provided values
 * $contains - filter for document(s) with property containing the provided value
+* $containsAny - filter for document(s) with property containing any of the provided values
 * $containsNone - filter for documents(s) with property containing none of the provided values
 * $and - filter for documents which meet all nested subexpressions
 * $or - filter for documents which meet any of the nested subexpressions
@@ -81,7 +81,7 @@ results = coll.find({'Name': { '$regex': 'din' }});
 // or pass in [pattern, options] string array
 results = coll.find({'Name': { '$regex': ['din', 'i'] }});
 ```
-> _If using regex operator within a named transform or dynamic view filter, it is best to use the latter two examples since raw regex does not seems to serialize/deserialize well._
+> _If using regex operator within a named transform or dynamic view filter, it is best to use the latter two examples since raw regex does not seem to serialize/deserialize well._
 
 $in:
 ```javascript
