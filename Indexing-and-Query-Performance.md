@@ -20,7 +20,8 @@ var coll = db.addCollection('users', {
   indices: ['location']
 });
 
-// after inserting records you might use equality or range ops such as this implicit $eq op :
+// after inserting records you might use equality or range ops,
+// such as this implicit $eq op :
 var results = users.find({ location:  'Himinbjörg' });
 ```
 
