@@ -2,7 +2,6 @@ Loki.js has always been a fast, in-memory database solution.  In fact, recent be
 
 Example specifying your own unique index :
 ```javascript
-var db = new loki("test");
 var coll = db.addCollection("users", {
     unique: ['username']
 });
@@ -15,7 +14,6 @@ A more versatile way to query is to use collection.find() which accepts a mongo-
 
 These binary indices can match multiple results or ranges and you might apply your index similar to in this example : 
 ```javascript
-var db = new loki("test");
 var coll = db.addCollection('users', {
   indices: ['location']
 });
