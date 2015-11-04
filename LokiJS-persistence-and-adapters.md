@@ -112,10 +112,12 @@ function YourAdapter() {
 }
 
 YourAdapter.prototype.exportDatabase = function(dbname, dbref, callback) {
-  // dbname will be passed in (same as dbref.filename)
-  // database reference will be passed into dbref parameter
-
-  // somewhere in here you can code your own adapter logic to save just the changes
+  // deconstruct and persist the database however you want
+  //dbref.collections.forEach(function(coll) {
+  //  if (coll.dirty) {
+  //    localStorage[dbname + "-" + coll.name] = JSON.stringify(coll);
+  //  }
+  //});
 
   // when done, call the callback 
   callback(null);  // or pass in an error object to callback if there was an error
