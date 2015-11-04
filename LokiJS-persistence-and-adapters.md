@@ -119,8 +119,14 @@ YourAdapter.prototype.exportDatabase = function(dbname, dbref, callback) {
   //  }
   //});
 
-  // when done, call the callback 
-  callback(null);  // or pass in an error object to callback if there was an error
+  var success = true; // make your own determinations
+
+  if (success) {
+    callback(null);
+  }
+  else {
+    callback(new Error("some error occurred."));
+  }
 }
 
 // reference mode uses the same loadDatabase method signature
