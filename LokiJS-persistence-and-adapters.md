@@ -22,7 +22,7 @@ var db = new loki('test', { adapter: idbAdapter });
 
 Note the 'finance' in this case represents an 'App' context and the 'test' designates the key (or database name).
 
-# Complete control of persistenceMethod 
+# Configuring persistence adapters
 If you are using the indexeddb adapter or just wish to explicitly specify which persistenceMethod (fs, localstorage, indexeddb) to use you can specify that in loki constructor options as well : 
     var db = new loki('test', { persistenceMethod: 'adapter', adapter: myAdapter });
 This is currently optional and unnecessary since specifying an adapter automatically assumes persistence method of 'adapter', but this 'persistenceMethod' option exists for future override of default persistence Method.
@@ -65,14 +65,83 @@ LokiJS now supports automatic saving at user defined intervals, configured via l
     }
 ```
 # Minimal adapter interface
-Since a persistence adapter is registered with loki, loki can call it within saveDatabase() and loadDatabase().  All other adapter functionality is for the benefit of the user, directly calling the adapter.  As such if you want to create your own adapter, the minimum interface you need your adapter class to provide is : 
+Since a persistence adapter is registered with loki, loki can call it within **saveDatabase()** and **loadDatabase()**.  All other adapter functionality is for the benefit of the user, directly calling the adapter.  As such if you want to create your own adapter, an example of a minimum interface you need your adapter class to provide might look like this : 
+
+```javascript
+MyCustomAdapter.prototype.loadDatabase = function(dbname, callback) {
+  // using dbname, load the database from wherever your adapter expects it
+  var serializedDb = localStorage[dbname];
+
+  var success = true; // make your own determinations
+
+  if (success) {
+    callback(serializedDb);
+  }
+  else {
+    callback(new Error("There was a problem loading the database"));
+  }
+}
 ```
-loadDatabase(dbname, callback);
+
+and a saveDatabase example might look like : 
+
+```javascript
+MyCustomAdapter.prototype.saveDatabase = function(dbname, dbstring, callback) {
+  // store the database, for this example to localstorage
+  localStorage[dbname] = dbstring;
+
+  var success = true;  // make your own determinations
+  if (success) {
+    callback(null);
+  }
+  else {
+    callback(new Error("An error was encountered loading " + dbname + " database."));
+  }
+}
 ```
-and
+
+# Advanced adapter interface
+An additional 'level' of adapter support would be for your adapter to support what I am referring to as **'reference'** mode support.  This 'reference' mode will allow lokijs to provide your adapter with a reference to your loki object itself, from which you do advanced destructuring.
+
+To instruct loki that your adapter supports 'reference' mode, you will need to implement a top level property called 'mode' on your adapter and set it equal to 'reference'.  Having done that and configured that adapter to be used, whenever loki wishes to save the database it will instead call out to an exportDatabase() method on your adapter.  
+
+A simple example of an advanced 'reference' mode adapter might look like : 
+```javascript
+function YourAdapter() {
+   this.mode = "reference";
+}
+
+YourAdapter.prototype.exportDatabase = function(dbname, dbref, callback) {
+  // dbname will be passed in (same as dbref.filename)
+  // database reference will be passed into dbref parameter
+
+  // somewhere in here you can code your own adapter logic to save just the changes
+
+  // when done, call the callback 
+  callback(null);  // or pass in an error object to callback if there was an error
+}
+
+// reference mode uses the same loadDatabase method signature
+YourAdapter.prototype.loadDatabase = function(dbname, callback) {
+  // do some magic to reconstruct a new loki database object instance from wherever
+  var newDatabase = new loki(dbname);
+  newDatabase.loadJSON(localStorage[dbname]);
+  
+  // once reconstructed, loki expects serialized response
+  var newSerialized = newDatabase.serialize();
+  
+  var success = true; // make you own determinations
+
+  if (success) {
+    callback(newSerialized);
+  }
+  else {
+    callback(new Error("some error"));
+  }
+}
 ```
-saveDatabase(dbname, dbstring, callback);
-```
+
+
 # Loki Indexed adapter interface
 In addition to core loadDatabase and saveDatabase methods, the loki Indexed adapter provides the ability to getDatabaseList (for the current app context), deleteDatabase, and getCatalogSummary to retrieve unfiltered list of app/keys along with the size in database.  (Note sizes reported may not be Unicode sizes so effective 'size' it may consume might be double that amount as indexeddb saves in Unicode).  The loki indexed adapter also is console-friendly... even though indexeddb is highly asynchronous, relying on callbacks, you can omit callbacks for many of its methods and will log results to console instead.  This makes experimenting, diagnosing, and maintenance of loki catalog easier to learn and inspect.
 
