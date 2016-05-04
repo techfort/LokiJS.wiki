@@ -71,7 +71,7 @@ dv.applyWhere(function aCustomFilter(obj){
   return obj.name.length  < 5 && obj.age > 30;
 });
 //view the data
-dv.data();
+console.log(dv.data());
 
 // apply some changes
 users.insert({ name: 'ratatosk', email: 'rata@tosk.r', age: 10320 });
