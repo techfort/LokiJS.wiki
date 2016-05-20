@@ -26,6 +26,18 @@ var db = new loki('test', { adapter: idbAdapter });
 
 Note the 'finance' in this case represents an 'App' context and the 'test' designates the key (or database name).
 
+# Description of LokiNativescriptAdapter
+This adapter can be used when developing a nativescript application for iOS or Android, it persists the loki db to the filesystem using the native platform api.
+
+### Simple Example of using LokiNativescriptAdapter :
+```javascript
+const loki = require ('lokijs');
+const LokiNativescriptAdapter = require('lokijs/src/loki-nativescript-adapter');
+let db = new loki('loki.json',{
+            adapter:new LokiNativescriptAdapter()
+});
+```
+
 # Configuring persistence adapters
 If you are using the indexeddb adapter or just wish to explicitly specify which persistenceMethod (fs, localstorage, indexeddb) to use you can specify that in loki constructor options as well : 
     var db = new loki('test', { persistenceMethod: 'adapter', adapter: myAdapter });
