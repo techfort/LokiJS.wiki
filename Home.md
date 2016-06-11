@@ -1,5 +1,7 @@
 # LokiJS
 
+> Note: [Try out our WIP jsdoc-generated class reference here.](https://rawgit.com/techfort/LokiJS/master/jsdoc/index.html)
+
 ## Overview
 LokiJS is a document oriented javascript database, somewhat similar to MongoDB. 
 This is only an overview, for full documentation refer to [lokijs.org](http://lokijs.org).
