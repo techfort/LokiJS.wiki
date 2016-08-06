@@ -80,6 +80,8 @@ LokiJS now supports automatic saving at user defined intervals, configured via l
       }
     }
 ```
+[Try in Loki Sandbox](https://rawgit.com/techfort/LokiJS/master/examples/sandbox/LokiSandbox.htm#rawgist=https://gist.githubusercontent.com/obeliskos/447edca33d1274dd9a64767d23df56e9/raw/740d3bedc1ed76d3718acd207b6913281a11ed78/autoloadCallback).
+
 # Minimal adapter interface
 Since a persistence adapter is registered with loki, loki can call it within **saveDatabase()** and **loadDatabase()**.  All other adapter functionality is for the benefit of the user, directly calling the adapter.  As such if you want to create your own adapter, an example of a minimum interface you need your adapter class to provide might look like this : 
 
