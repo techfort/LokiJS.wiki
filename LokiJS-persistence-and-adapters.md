@@ -88,7 +88,7 @@ LokiJS now supports automatic saving at user defined intervals, configured via l
 ```
 [Try in Loki Sandbox](https://rawgit.com/techfort/LokiJS/master/examples/sandbox/LokiSandbox.htm#rawgist=https://gist.githubusercontent.com/obeliskos/447edca33d1274dd9a64767d23df56e9/raw/740d3bedc1ed76d3718acd207b6913281a11ed78/autoloadCallback).
 
-# Minimal adapter interface
+# Minimal (Key/Value) adapter interface
 Since a persistence adapter is registered with loki, loki can call it within **saveDatabase()** and **loadDatabase()**.  All other adapter functionality is for the benefit of the user, directly calling the adapter.  As such if you want to create your own adapter, an example of a minimum interface you need your adapter class to provide might look like this : 
 
 ```javascript
@@ -124,8 +124,8 @@ MyCustomAdapter.prototype.saveDatabase = function(dbname, dbstring, callback) {
 }
 ```
 
-# Advanced adapter interface
-An additional 'level' of adapter support would be for your adapter to support what I am referring to as **'reference'** mode support.  This 'reference' mode will allow lokijs to provide your adapter with a reference to your loki object itself, from which you do advanced destructuring.
+# Advanced (Reference mode) adapter interface
+An additional 'level' of adapter support would be for your adapter to support **'reference'** mode support.  This 'reference' mode will allow lokijs to provide your adapter with a reference to your loki object itself, from which you do advanced destructuring.  This 'reference' is a lightweight 'copy' of the database sharing only the collection.data[] document object instances with the original database.
 
 To instruct loki that your adapter supports 'reference' mode, you will need to implement a top level property called 'mode' on your adapter and set it equal to 'reference'.  Having done that and configured that adapter to be used, whenever loki wishes to save the database it will instead call out to an exportDatabase() method on your adapter.  
 
@@ -158,12 +158,10 @@ YourAdapter.prototype.loadDatabase = function(dbname, callback) {
   // do some magic to reconstruct a new loki database object instance from wherever
   var newDatabase = new loki(dbname);
   newDatabase.loadJSON(localStorage[dbname]);
-  
-  // once reconstructed, loki expects serialized response
-  var newSerialized = newDatabase.serialize();
-  
+ 
   var success = true; // make you own determinations
 
+  // once reconstructed, loki will expect either a serialized response or a Loki object instance to reinflate from
   if (success) {
     callback(newSerialized);
   }
@@ -173,6 +171,12 @@ YourAdapter.prototype.loadDatabase = function(dbname, callback) {
 }
 ```
 
+# LokiPartitioningAdapter 'shim' and LokiMemoryAdapter
+Both of these adapters are useless on their own and it is best to explain and demonstrate their functionality with each other.  The LokiPartitioning adapter will convert a minimal 'key/value' persistence adapter into one which stores the database and each collection in separate 'keys'.  To demonstrate we will use our other new adapter which implements this minimal 'key/value' persistence adapter interface, but which only retains its key/value store in memory.  This will allow us to verify the partitioning adapter works while demonstrating how you might also use the LokiMemoryAdapter for your own testing and diagnostics.
+
+> In order to see this in action you can view this [Loki Sandbox gist](https://rawgit.com/techfort/LokiJS/master/examples/sandbox/LokiSandbox.htm#rawgist=https://gist.githubusercontent.com/obeliskos/15c1aa87da16cd89b328eb84bbcdf8fa/raw/d91ac3fee212dc5aa96cb05f479d825faa17c1c8/PartitionedMemoryAdapterTest) in your browser.  
+
+What is happening in that gist is that we create an instance of a LokiMemoryAdapter and pass an instance of that adapter to the LokiPartitioningAdapter.  We utilimately pass in the instance to the LokiPartitioning adapter to the database itself.  We then add multiple collections to our database, save it, update one of the collections (causing that collection's 'dirty' flag to be set), and save again.  When we examine the output of the script we can view the contents of the memory adapter's internal hash store to see how their are multiple keys for a single database.  We can also see that our modified collection (along with the database container itself) was saved again.  The database container currently has no 'dirty' flag set but since we remove all collection.data[] object instances from it, it is relatively lightweight.
 
 # Loki Indexed adapter interface
 In addition to core loadDatabase and saveDatabase methods, the loki Indexed adapter provides the ability to getDatabaseList (for the current app context), deleteDatabase, and getCatalogSummary to retrieve unfiltered list of app/keys along with the size in database.  (Note sizes reported may not be Unicode sizes so effective 'size' it may consume might be double that amount as indexeddb saves in Unicode).  The loki indexed adapter also is console-friendly... even though indexeddb is highly asynchronous, relying on callbacks, you can omit callbacks for many of its methods and will log results to console instead.  This makes experimenting, diagnosing, and maintenance of loki catalog easier to learn and inspect.
