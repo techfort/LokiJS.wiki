@@ -1,9 +1,15 @@
 # Overview
-In LokiJS version 1.1 we have made several enhancements to provide more refined persistence options.  We added indexeddb support (via new adapter interface), added autosave and autoload options, and allow explicit specification of persistenceMethod (with fallback to older environment detection if not provided).
+LokiJS persistence is implemented via an adapter interface.  We support autosave and autoload options, simple key/value adapters as well as 'reference mode' adapters, and now internally support various methods of structured serialization which can ease creation of your own persistence adapters, as well as bulk or streamed data exchange.
 
-So LokiJS now supports three primary persistenceMethods : _filesystem ('fs'), 'localStorage', and indexeddb ('adapter')_.  If you do not provide any configuration of this, we will fallback to environment detection, using _filesystem_ for node and _localstorage_ for browser/cordova environment.
+LokiJS now supports three primary persistenceMethods : _filesystem ('fs'), 'localStorage', and indexeddb ('adapter')_.  If you do not provide any configuration of this, we will fallback to environment detection, using _filesystem_ for node and _localstorage_ for browser/cordova environment.
 
 IndexedDB support is now provided as an implementation of a new 'adapter interface'. This new adapter interface (described in detail later), allows for future adaptation to any number of datasources.  Adapters may potentially be written for key/value stores like redis, jxcore memory store, custom web services/databases, or even websql (most likely to function as a key/value store).  This will hopefully allow loki to be adapted to environments where many loki clients can share a common data store.  
+
+Another native adapter include a LokiFsStructuredAdapter, an external node module which can 'stream' the database as a series of smaller serializations.  This adapter requires less memory overhead when serializing larger databases.  This adapter will store the database and each collection in separate files, saving only collections which have changed since the last save.
+
+We provide a LokiPartitioningAdapter, which can convert a simple 'key/value' store adapter into a partitioned adapter, keeping collections in separate files and saving only those which have changed since the last save.  Memory overhead and IO will likely be reduced depending on volume and distribution of documents across various collections.
+
+For diagnostic and testing purposes we also natively support a LokiMemoryAdapter. This is a volatile memory and not intended for real databases, but allows introspection of serialization processes for unit testing or understanding our persistence functionality.
 
 > In addition to our filesystem, localStorage, and indexedDB adapters, several community members have created their own adapters using this adapter interface.  Some of these include : 
 * Cordova adapter : https://github.com/cosmith/loki-cordova-fs-adapter
