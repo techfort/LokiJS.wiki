@@ -35,13 +35,13 @@ var idbAdapter = new LokiIndexedAdapter();
 var db = new loki("test.db", { adapter: idbAdapter });
 ```
 
-If you expect your database to grow over 60megs things start to get browser dependent.  To provide singular guidance and since Chrome is the most popular web browser you will need to employ our LokiPartitioningAdapter in addition to our LokiIndexedAdapter.  To sum up as briefly as possible, this will divide collections into their own files and if a collection exceeds 25megs (curstomizable) it will subdivide into separate pages(files).  This allows our indexed db adapter to accomplish a single database save/load using many key/value pairs.  This adapter will allow scaling up to around 300mb or so in current testing.  An example using this method might appear as :
+If you expect your database to grow over 60megs things start to get browser dependent.  To provide singular guidance and since Chrome is the most popular web browser you will need to employ our LokiPartitioningAdapter in addition to our LokiIndexedAdapter.  To sum up as briefly as possible, this will divide collections into their own files and if a collection exceeds 25megs (customizable) it will subdivide into separate pages(files).  This allows our indexed db adapter to accomplish a single database save/load using many key/value pairs.  This adapter will allow scaling up to around 300mb or so in current testing.  An example using this method might appear as :
 ```
 <script src="../../src/lokijs.js"></script>
 <script src="../../src/loki-indexed-adapter.js"></script>
 ```
 ```javascript
-var idbAdapter = new LokiIndexedAdapter('appAdapter');
+var idbAdapter = new LokiIndexedAdapter();
 var pa = new loki.LokiPartitioningAdapter(idbAdapter, { paging: true });
 
 var db = new loki('test.db', { adapter: pa });
