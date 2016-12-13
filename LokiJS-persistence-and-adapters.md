@@ -1,5 +1,5 @@
 # Overview
-LokiJS persistence is implemented via an adapter interface.  We support autosave and autoload options, simple key/value adapters as well as 'reference mode' adapters, and now internally support various methods of structured serialization which can ease creation of your own persistence adapters, as well as bulk or streamed data exchange.
+LokiJS persistence is implemented via an adapter interface.  We support autosave and autoload options, simple key/value adapters as well as 'reference mode' adapters, and now internally support various methods of structured serialization which can ease creation of your own persistence adapters, as well as bulk or streamed data exchange.  An important distinction between an in-memory database like lokijs and traditional database systems is that all documents/records are kept in memory and are not loaded as needed.  Persistence is therefore only for saving and restoring the state of this in-memory database.
 
 # Node.js QuickStart
 If you are using lokijs in a node environment, we will automatically detect and use the built-in LokiFsAdapter without your needing to provide an adapter.
@@ -58,6 +58,10 @@ let db = new loki('loki.json',{
             adapter:new LokiNativescriptAdapter()
 });
 ```
+
+> In addition to the above adapters which are included in the lokijs distro, several community members have also created their own adapters using this adapter interface.  Some of these include : 
+* Cordova adapter : https://github.com/cosmith/loki-cordova-fs-adapter
+* localForage adapter : https://github.com/paulhovey/loki-localforage-adapter
 
 # Configuring persistence adapters
 ## Autosave, Autoload and close()
@@ -199,7 +203,7 @@ var db = new loki('sandbox.db', { adapter: pa });
 You can also pass in a pageSize option if you wish to use a page size other than the default 25meg page size 
 ```javascript
 // set up adapter to page using 35 meg page size
-var pa = new loki.LokiPartitioningAdapter(idbAdapter, { paging: true, pageSize:35*1034*1024 });
+var pa = new loki.LokiPartitioningAdapter(idbAdapter, { paging: true, pageSize:35*1024*1024 });
 ```
 
 # LokiMemoryAdapter
@@ -222,21 +226,7 @@ The ChangesAPI can also be utilized to isolate changesets.
 
 # Detailed LokiIndexedAdapter Description
 
-IndexedDB support is now provided as an implementation of a new 'adapter interface'. This new adapter interface (described in detail later), allows for future adaptation to any number of datasources.  Adapters may potentially be written for key/value stores like redis, jxcore memory store, custom web services/databases, or even websql (most likely to function as a key/value store).  This will hopefully allow loki to be adapted to environments where many loki clients can share a common data store.  
-
-Another native adapter include a LokiFsStructuredAdapter, an external node module which can 'stream' the database as a series of smaller serializations.  This adapter requires less memory overhead when serializing larger databases.  This adapter will store the database and each collection in separate files, saving only collections which have changed since the last save.
-
-We provide a LokiPartitioningAdapter, which can convert a simple 'key/value' store adapter into a partitioned adapter, keeping collections in separate files and saving only those which have changed since the last save.  Memory overhead and IO will likely be reduced depending on volume and distribution of documents across various collections.
-
-For diagnostic and testing purposes we also natively support a LokiMemoryAdapter. This is a volatile memory and not intended for real databases, but allows introspection of serialization processes for unit testing or understanding our persistence functionality.
-
-> In addition to our filesystem, localStorage, and indexedDB adapters, several community members have created their own adapters using this adapter interface.  Some of these include : 
-* Cordova adapter : https://github.com/cosmith/loki-cordova-fs-adapter
-* localForage adapter : https://github.com/paulhovey/loki-localforage-adapter
-
-# Description of LokiIndexedAdapter
-Since LokiJS is an in-memory database, persistence is mostly appropriate for saving the entire database as a single serialized string.  So for our implementation of an indexeddb adapter we have chosen an App/Key/Value catalog approach which essentially turns indexeddb into an enhanced key/value database.  Advantages include larger storage limits over localstorage, and a catalog based approach where you can store many databases, grouped by an 'App' context.  Since indexedDB storage is provided 'per-domain', and on any given domain you might be running several web 'apps' each with its own database(s), this structure allows for organization and expandibility.
-> _**Note : the 'App' context is an conceptual separation, not a security partition. Security is provided by your web browser, partitioned per-domain within client storage in the browser/system.**_
+Our LokiIndexedAdapter is implemented as a 'basic' mode loki persistence adapter.  It creates an app/key/value database in indexeddb for storing serialized databases.  The 'app' portion is designated when instantiating the adapter and loki only supplies it key/value pair for storage.
 
 ### Simple Example of using LokiIndexedAdapter (for browser environments) :
 ```javascript
@@ -252,6 +242,9 @@ var db = new loki('test', { adapter: idbAdapter });
 Note the 'finance' in this case represents an 'App' context and the 'test' designates the key (or database name).
 
 # Loki Indexed adapter interface
+Since LokiJS is an in-memory database, persistence is mostly appropriate for saving the entire database as a single serialized string.  So for our implementation of an indexeddb adapter we have chosen an App/Key/Value catalog approach which essentially turns indexeddb into an enhanced key/value database.  Advantages include larger storage limits over localstorage, and a catalog based approach where you can store many databases, grouped by an 'App' context.  Since indexedDB storage is provided 'per-domain', and on any given domain you might be running several web 'apps' each with its own database(s), this structure allows for organization and expandibility.
+> _**Note : the 'App' context is an conceptual separation, not a security partition. Security is provided by your web browser, partitioned per-domain within client storage in the browser/system.**_
+
 In addition to core loadDatabase and saveDatabase methods, the loki Indexed adapter provides the ability to getDatabaseList (for the current app context), deleteDatabase, and getCatalogSummary to retrieve unfiltered list of app/keys along with the size in database.  (Note sizes reported may not be Unicode sizes so effective 'size' it may consume might be double that amount as indexeddb saves in Unicode).  The loki indexed adapter also is console-friendly... even though indexeddb is highly asynchronous, relying on callbacks, you can omit callbacks for many of its methods and will log results to console instead.  This makes experimenting, diagnosing, and maintenance of loki catalog easier to learn and inspect.
 
 ### Full Examples of using loki indexed adapter
