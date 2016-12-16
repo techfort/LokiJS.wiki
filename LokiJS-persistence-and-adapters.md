@@ -183,7 +183,8 @@ YourAdapter.prototype.loadDatabase = function(dbname, callback) {
 ```
 
 # LokiPartitioningAdapter
-This is an adapter for adapters.  It wraps around and converts any 'basic' persistence adapter into one that scales nicely to your memory contraints.  It can split your database up, saving each collection independently and only if changes have occurred since the last save.  Since each collection is saved separately there is lower memory overhead and since only dirty collections are saved there is improved i/o save speeds. An example using partition adapter with our LokiIndexedAdapter might appear such as :
+This is an adapter for adapters.  It wraps around and converts any 'basic' persistence adapter into one that scales nicely to your memory contraints.  It can split your database up, saving each collection independently and only if changes have occurred since the last save.  Since each collection is saved separately there is lower memory overhead and since only dirty collections are saved there is improved i/o save speeds. Chrome (using indexedDb) places a restriction on how large a single saved 'chunk' can be, this Partitioning adapter with just partitioning raises that limit from being 'per db' to 'per collection'... when paging is enabled that limit is raised to being 'per document'.  Chrome indexedDb limit is somewhere around 30-60megs.
+An example using partition adapter with our LokiIndexedAdapter might appear such as :
 
 ```javascript
 var idbAdapter = new LokiIndexedAdapter('appAdapter');
