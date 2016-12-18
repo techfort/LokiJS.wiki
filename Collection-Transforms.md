@@ -80,7 +80,7 @@ or
 userCollection.chain("OwnerFilter", params).data();
 ```
 
-Where filter functions cannot be saved into a database but (if you still need them), utilizing transforms along with parameterization can allow for cleanly structuring and executing saved transforms.  An example might be : 
+**Where filter functions cannot be saved into a database** but (if you still need them), utilizing transforms along with parameterization can allow for cleanly structuring and executing saved transforms.  An example might be : 
 ```javascript
 var tx = [
   {
