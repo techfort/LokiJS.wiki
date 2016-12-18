@@ -199,7 +199,7 @@ The important distinction is that branching (and thus your transform results) re
 
 ## Adding meta for custom solutions
 
-One use for transforms might be to have user driven solutions where you might have the user interface constructing, managing, and executing these transforms.  Another might be that you just create many individual database files to be analyzed from your own program interfaces.  In such situations you might need to add your own metadata to further describe transforms, steps, or parameters.
+One use for transforms might be to have user driven solutions where you might have the user interface constructing, managing, and executing these transforms.  In such situations you might need to add your own metadata to further describe transforms, steps, or parameters.
 
 If you intend to automate transforms in such a data driven way, you may add your encode your own meta data within the transforms and steps so that you can access them later.
 
