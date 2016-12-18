@@ -15,7 +15,7 @@ var users = db.addCollection("users");
 var resultObj = users.insert({username:"Heimdallr"});
 
 // now that our object has been inserted, it will have a $loki property added onto it
-var heimdallr = coll.get(resultObj.$loki);
+var heimdallr = users.get(resultObj.$loki);
 ```
 A more versatile way to query is to use collection.find() which accepts a mongo-style query object.  If you do not index the column you are searching against, you can expect about 20k ops/sec under node.js (browser performance may vary but this serves as a good order of magnitude).  For most purposes that is probably more performance than is needed, but you can now apply loki.js binary indexes on your object properties as well.  Using the collection.ensureIndex(propertyName) method, you can create an index which can be used by various find() operations such as collection.find().   For our test benchmark, this increased performance to about _500k ops/sec_.
 
