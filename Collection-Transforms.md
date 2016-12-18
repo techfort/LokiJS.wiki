@@ -199,9 +199,7 @@ The important distinction is that branching (and thus your transform results) re
 
 ## Adding meta for custom solutions
 
-One use for transforms might be to have user driven solutions where you might have the user interface constructing, managing, and executing these transforms.  In such situations you might need to add your own metadata to further describe transforms, steps, or parameters.
-
-If you intend to automate transforms in such a data driven way, you may add your encode your own meta data within the transforms and steps so that you can access them later.
+One use for transforms might be to have user driven solutions where you have the user interface constructing, managing, and executing these transforms.  In such situations you might want to add your own metadata to the transforms to further describe the transform, steps, or parameters.
 
 - Any step with a 'type' unknown to loki transforms will be ignored.  You might decide to always have the first step as a 'meta' type with properties containing information about author, description, or required parameter description meta data.  
 - Each of the steps may also include additional properties above what we have defined as required, so you might have step descriptions, last changed dates, etc embedded within steps.
