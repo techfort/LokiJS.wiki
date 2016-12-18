@@ -29,7 +29,7 @@ results = coll.where(sleipnirFunction);
 ```
 
 ### 'Find' queries
-Find queries are based on subset of mongo query syntax.  This method is capable of utilizing indexes and when used with Collection Transforms or Dynamic Views, these filters can be saved into the database itself.  This is the preferred method for querying a Loki database.  Query everything (or filter as much as you can) with find queries, and use 'where' filtering if there are edge cases which find does not support (or does not support yet).
+Find queries are based on subset of mongo query syntax and are capable of utilizing indexes to speed up queries.  When used with Collection Transforms or Dynamic Views, these filters can be saved into the database itself.  This is the preferred method for querying a Loki database.  Query everything (or filter as much as you can) with find queries, and use 'where' filtering if there are edge cases which find does not support (or does not support yet).
 
 ### 'Find' Operators
 The primary operators currently supported are : 
@@ -70,7 +70,6 @@ results = coll.find({'Name': 'Odin'});
 // not equal test
 results = coll.find({'legs': { '$ne' : 8 }});
 ```
-
 $regex:
 ```javascript
 // pass in raw regex
