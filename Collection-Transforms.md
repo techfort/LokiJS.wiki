@@ -1,13 +1,12 @@
 ## Collection transforms
 
-**_The basic premise behind transforms is to allow converting a Resultset 'chain' process into an object definition of that process.  This data definition can then be optionally named and saved along with the collections, within a  database._**
+**_The basic idea behind transforms is to allow converting a Resultset 'chain' process into an object definition of that process.  This data definition can then be optionally named and saved along with the collections, within a  database._**
 
 This might be useful for :  
 * Writing tools which operate on loki databases
-* Allowing user interface to compose queries
-* You might use it for code composition and cleanliness (modify your transform to affect all uses of it).
-* Might be used to transform your data for extraction purposes (to reformat and send to another database) 
-* You can extend most constructs to whatever purpose you might want to mold this feature into
+* Creating 'stored procedure-like' named queries
+* Transforming your data for extraction purposes
+* Can be extended upon with custom meta
 
 A transform is a (ordered) array of 'step' objects to be executed on collection chain.  These steps may include the following types : 
 * 'find'
@@ -208,4 +207,4 @@ If you intend to automate transforms in such a data driven way, you may add your
 - Each of the steps may also include additional properties above what we have defined as required, so you might have step descriptions, last changed dates, etc embedded within steps.
 
 ## Summary
-Loki transforms establish (with little additional footprint) a process for automating data transformations on your data.  This is not a required functionality and is not intended to replace method chaining but it presents an option for 'growing into' loki, possibly providing cleaner code organization, logic bootstrapping, and extending its capabilities to various dynamic uses.
+Loki transforms establish (with little additional footprint) a process for automating data transformations on your data.  This is not a required functionality and is not intended to replace method chaining, but it allows you to abstract and organize repetitive querying for cleanliness or dynamic purposes.
