@@ -40,6 +40,7 @@ The primary operators currently supported are :
 * $gte - filter for document(s) with property greater or equal to provided value
 * $lt - filter for document(s) with property less than provided value
 * $lte - filter for document(s) with property less than or equal to provided value
+* $between - filter for documents(s) with property between provided vals
 * $ne - filter for document(s) with property not equal to provided value
 * $regex - filter for document(s) with property matching provided regular expression
 * $in - filter for document(s) with property matching any of the provided array values.
@@ -92,6 +93,11 @@ users.insert({ name : 'svafrlami' });
 
 // match users with name in array set ['odin' or 'thor']
 var results = users.find({ 'name' : { '$in' : ['odin', 'thor'] } });
+```
+$between
+```javascript
+// match users with count value between 50 and 75
+var results = users.find({ count : { '$between': [50, 75] });
 ```
 
 $contains / $containsAny / $containsNone
