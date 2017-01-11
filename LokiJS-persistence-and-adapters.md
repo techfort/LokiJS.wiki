@@ -22,7 +22,7 @@ var db = new loki('sandbox.db', { adapter : lfsa});
 ```
 
 # Web QuickStart
-If you are using lokijs in a web environment, we will automatically use the built-in LokiLocalStorageAdapter.  This adapter is limited to around 5gb so that won't last long but here is how to quickly get started experimenting with lokijs :
+If you are using lokijs in a web environment, we will automatically use the built-in LokiLocalStorageAdapter.  This adapter is limited to around 5mb so that won't last long but here is how to quickly get started experimenting with lokijs :
 ```
 <script src="../../src/lokijs.js"></script>
 ```
