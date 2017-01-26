@@ -91,7 +91,7 @@ LokiJS now supports automatic saving at user defined intervals, configured via l
 ### Autosave with autoload example
 ```javascript
     var idbAdapter = new lokiIndexedAdapter('loki');
-    var db = new loki('test', 
+    var db = new loki('test.db', 
       {
         autoload: true,
         autoloadCallback : loadHandler,
@@ -109,6 +109,13 @@ LokiJS now supports automatic saving at user defined intervals, configured via l
     }
 ```
 [Try in Loki Sandbox](https://rawgit.com/techfort/LokiJS/master/examples/sandbox/LokiSandbox.htm#rawgist=https://gist.githubusercontent.com/obeliskos/447edca33d1274dd9a64767d23df56e9/raw/740d3bedc1ed76d3718acd207b6913281a11ed78/autoloadCallback).
+
+# High-Frequency save throttling
+If you manually save a lot or if your autosave timer is so low that there is a risk of overlap, you will want to enable a new loki option 'throttledSaves'. When that option is true, during the time between a adapter save and an adapter response, if new save requests come in, we will queue those requests (and their callbacks) for a save which we will initiate immediately after the current save is complete.  In that situation, if 10 requests to save had been made while a save is pending, the subsequent save will callback all ten queued/tiered callbacks when -it- completes.  Once this feature is tested and verified to work with all existing code already 'in the wild', this feature will be made the default... until then enable this feature as described below : 
+
+```javascript
+    var db = new loki('test.db', { throttledSaves: true }); 
+```
 
 # Creating your own Loki Persistence Adapters
 Lokijs currently supports two types of database adapters : 'basic', and 'reference' mode adapters. Basic adapters are passed a string to save and return a string when loaded... this is well suited to key/value stores.  Reference mode adapters are passed a reference to the database itself where it can save however it wishes to.  When loading, reference mode adapters can return an object reference or serialized string.  Below we will describe the minimal functionality which lokijs requires, you may want to provide additional adapter functionality for deleting or inspecting its persistence store.
