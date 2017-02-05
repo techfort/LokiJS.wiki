@@ -110,11 +110,33 @@ LokiJS now supports automatic saving at user defined intervals, configured via l
 ```
 [Try in Loki Sandbox](https://rawgit.com/techfort/LokiJS/master/examples/sandbox/LokiSandbox.htm#rawgist=https://gist.githubusercontent.com/obeliskos/447edca33d1274dd9a64767d23df56e9/raw/740d3bedc1ed76d3718acd207b6913281a11ed78/autoloadCallback).
 
-# High-Frequency save throttling
-If you manually save a lot or if your autosave timer is so low that there is a risk of overlap, you will want to enable a new loki option 'throttledSaves'. When that option is true, during the time between a adapter save and an adapter response, if new save requests come in, we will queue those requests (and their callbacks) for a save which we will initiate immediately after the current save is complete.  In that situation, if 10 requests to save had been made while a save is pending, the subsequent save will callback all ten queued/tiered callbacks when -it- completes.  Once this feature is tested and verified to work with all existing code already in production, this feature will be made the default... until then enable this feature as described below : 
+# Save throttling in LokiJS
+Throttled saves are now the default in lokijs.  This means that within any given Loki database instance, multiple saves routed to an asynchronous persistence adapter will be throttled and ensured to not conflict by overlap.  This functionality is controlled via a new Boolean loki constructor option 'throttledSaves'.  When that option is true, during the time between a adapter save and an adapter response, if new save requests come in, we will queue those requests (and their callbacks) for a save which we will initiate immediately after the current save is complete.  In that situation, if 10 requests to save had been made while a save is pending, the subsequent save will callback all ten queued/tiered callbacks when -it- completes.  
+
+You also have a 'throttledSaveDrain' loki method which can wait for queue to drain. You might wait for the save queue to drain by doing any of these variations : 
 
 ```javascript
-    var db = new loki('test.db', { throttledSaves: true }); 
+    // wait indefinitely (recursively)
+    db.throttledSaveDrain(function () {
+      console.log("no saves in progress");
+    });
+```
+```javascript
+    // wait only for the -current- queue to deplete
+    db.throttledSaveDrain(function () {
+      console.log("no saves in progress");
+    }, { recursiveWait: false } );
+```
+```javascript
+    // wait recursively but only for so long...
+    db.throttledSaveDrain(function (success) {
+      if (success) {
+        console.log("no saves in progress");
+      }
+      else {
+        console.log("taking too long, try again later");
+      }
+    }, { recursiveWaitLimit: false, recursiveWaitLimitDuration: 200 });
 ```
 
 # Creating your own Loki Persistence Adapters
