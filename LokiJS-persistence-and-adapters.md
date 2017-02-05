@@ -113,11 +113,11 @@ LokiJS now supports automatic saving at user defined intervals, configured via l
 # Save throttling and persistence contention management
 LokiJS now supports throttled saves and loads to avoid overlapping saveDatabase and loadDatabase calls from interfering with each other.  This is controlled by a loki constructor option called 'throttledSaves' and the default for that option is 'true'. 
 
-This means that within any single Loki database instance, multiple saves routed to the persistence adapter will be throttled and ensured to not conflict by overlap.  With save throttling, during the time between a adapter save and an adapter response, if new save requests come in we will queue those requests (and their callbacks) for a save which we will initiate immediately after the current save is complete.  In that situation, if 10 requests to save had been made while a save is pending, the subsequent save will callback all ten queued/tiered callbacks when -it- completes.  
+This means that within any single Loki database instance, multiple saves routed to the persistence adapter will be throttled and ensured to not conflict by overlap.  With save throttling, during the time between an adapter save and an adapter response to that save, if new save requests come in we will queue those requests (and their callbacks) for a save which we will initiate immediately after the current save is complete.  In that situation, if 10 requests to save had been made while a save is pending, the subsequent (single) save will callback all ten queued/tiered callbacks when -it- completes.  
 
-If a loadDatabase call occurs while a save is pending, we will by default wait indefinitely for the queue to deplete without being replenished.  Once that occurs we will lock all saves during the load... any incoming save requests made while the database is being loaded async will the queued for saving once the load is completed.  Since loadDatabase now internally calls a new 'throttledSaveDrain' we will pass through options to control that drain. (These options will be summarized below).
+If a loadDatabase call occurs while a save is pending, we will (by default) wait indefinitely for the queue to deplete without being replenished.  Once that occurs we will lock all saves during the load... any incoming save requests made while the database is being loaded will then be queued for saving once the load is completed.  Since loadDatabase now internally calls a new 'throttledSaveDrain' we will pass through options to control that drain. (These options will be summarized below).
 
-You may also directly call a 'throttledSaveDrain' loki method which can wait for queue to drain. You might wait for the save queue to drain by doing any of these variations : 
+You may also directly call this 'throttledSaveDrain' loki method which can wait for the queue to drain. You might do this using any of these variations/options : 
 
 ```javascript
     // wait indefinitely (recursively)
@@ -128,7 +128,7 @@ You may also directly call a 'throttledSaveDrain' loki method which can wait for
 ```javascript
     // wait only for the -current- queue to deplete
     db.throttledSaveDrain(function () {
-      console.log("no saves in progress");
+      console.log("queue drained");
     }, { recursiveWait: false } );
 ```
 ```javascript
