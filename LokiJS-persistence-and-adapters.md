@@ -136,7 +136,7 @@ You also have a 'throttledSaveDrain' loki method which can wait for queue to dra
       else {
         console.log("taking too long, try again later");
       }
-    }, { recursiveWaitLimit: false, recursiveWaitLimitDuration: 200 });
+    }, { recursiveWaitLimit: false, recursiveWaitLimitDuration: 2000 });
 ```
 
 # Creating your own Loki Persistence Adapters
