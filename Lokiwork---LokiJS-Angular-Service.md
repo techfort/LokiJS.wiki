@@ -6,9 +6,6 @@
 
 This service of Lokijs for Angular simplifies things to the most basic level because i found Loki difficult to work with in a mobile environment.  all you do is setup json files that specify the layout of your data then add, and update entries to the databases.
 
-###Demo
-View the Plunker demo [here](http://plnkr.co/3H1kgFKWsr341zsWLZvp).
-
 ###Install:
 `bower install lokijs`
 
