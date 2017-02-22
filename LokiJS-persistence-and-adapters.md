@@ -17,8 +17,9 @@ An example using this LokiFsStructuredAdapter might look like :
 ```javascript
 var loki = require('../src/lokijs.js');
 var lfsa = require('../src/loki-fs-structured-adapter.js');
+var adapter = new lfsa();
 
-var db = new loki('sandbox.db', { adapter : lfsa});
+var db = new loki('sandbox.db', { adapter : adapter});
 ```
 
 # Web QuickStart
