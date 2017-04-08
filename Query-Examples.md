@@ -152,6 +152,15 @@ users.insert({ name : 'arngrim', weapons : ['tyrfing']});
 // returns 'svafrlami' and 'arngrim'
 results = users.find({ 'weapons' : { '$containsNone' : ['gungnir', 'mjolnir'] } });
 ```
+**$type** - filter for documents which have a property of a specified type
+```javascript
+```
+**$size** - (need clarification) filter for documents which have array property of specified length
+```javascript
+```
+**$len** - (need clarification)
+```javascript
+```
 **$and** - filter for documents which meet all nested subexpressions
 ```javascript
 // fetch documents matching both sub-expressions
