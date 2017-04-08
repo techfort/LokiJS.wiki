@@ -44,6 +44,7 @@ The primary operators currently supported are :
 * $ne - filter for document(s) with property not equal to provided value
 * $regex - filter for document(s) with property matching provided regular expression
 * $in - filter for document(s) with property matching any of the provided array values.
+* $nin - filter for document(s) with property not matching any of the provided array values.
 * $contains - filter for document(s) with property containing the provided value
 * $containsAny - filter for document(s) with property containing any of the provided values
 * $containsNone - filter for documents(s) with property containing none of the provided values
