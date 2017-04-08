@@ -103,6 +103,12 @@ var results = users.find({ 'name' : { '$in' : ['odin', 'thor'] } });
 ```
 **$nin** - filter for document(s) with property not matching any of the provided array values.
 ```javascript
+users.insert({ name : 'odin' });
+users.insert({ name : 'thor' });
+users.insert({ name : 'svafrlami' });
+
+// match users with name not in array set ['odin' or 'thor'] (svafrlami doc only)
+var results = users.find({ 'name' : { '$nin' : ['odin', 'thor'] } }); 
 ```
 **$keyin** - (subobject query?) filter for document(s) whose (object?) property has provided property name defined
 ```javascript
@@ -180,16 +186,6 @@ These operators can be used to compose find filter objects which can be used wit
 * (chained) Resultset find()
 * Collection Transforms
 * DynamicView applyFind()
-
-### Composing Nested Queries
-
-$and : 
-```javascript
-```
-
-$or : 
-```javascript
-```
 
 ### Programmatic query examples
 The following queries return the same results : 
