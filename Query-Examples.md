@@ -32,6 +32,9 @@ results = coll.where(sleipnirFunction);
 Find queries are based on subset of mongo query syntax and are capable of utilizing indexes to speed up queries.  When used with Collection Transforms or Dynamic Views, these filters can be saved into the database itself.  This is the preferred method for querying a Loki database.  Query everything (or filter as much as you can) with find queries, and use 'where' filtering if there are edge cases which find does not support (or does not support yet).
 
 ### 'Find' Operators
+
+**_[Currently adding and reviewing functionality of several operators... we should probably expand this section out into greater detail with better examples]_**
+
 The primary operators currently supported are : 
 
 * $eq - filter for document(s) with property of (strict) equality
@@ -46,6 +49,10 @@ The primary operators currently supported are :
 * $regex - filter for document(s) with property matching provided regular expression
 * $in - filter for document(s) with property matching any of the provided array values.
 * $nin - filter for document(s) with property not matching any of the provided array values.
+* $keyin - (subobject query?) filter for document(s) whose (object?) property has provided property name defined
+* $nkeyin - (subobject query?) filter for document(s) whose (object?) property does not have provided property name defined
+* $definedin - (subobject query?) filter for document(s) whos (object?) property has provided property defined
+* $undefinedin - (subobject query?) filter for document(s) whos (object?) property does not have provided property defined
 * $contains - filter for document(s) with property containing the provided value
 * $containsAny - filter for document(s) with property containing any of the provided values
 * $containsNone - filter for documents(s) with property containing none of the provided values
