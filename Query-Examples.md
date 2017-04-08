@@ -35,6 +35,7 @@ Find queries are based on subset of mongo query syntax and are capable of utiliz
 The primary operators currently supported are : 
 
 * $eq - filter for document(s) with property of (strict) equality
+* $aeq - filter for document(s) with property of abstract (loose) equality
 * $dteq - filter for document(s) with date property equal to provided date value
 * $gt - filter for document(s) with property greater than provided value
 * $gte - filter for document(s) with property greater or equal to provided value
