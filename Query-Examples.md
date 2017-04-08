@@ -31,56 +31,56 @@ results = coll.where(sleipnirFunction);
 ### 'Find' queries
 Find queries are based on subset of mongo query syntax and are capable of utilizing indexes to speed up queries.  When used with Collection Transforms or Dynamic Views, these filters can be saved into the database itself.  This is the preferred method for querying a Loki database.  Query everything (or filter as much as you can) with find queries, and use 'where' filtering if there are edge cases which find does not support (or does not support yet).
 
-### 'Find' Operators
+### 'Find' Operator Examples : 
 
 **_[Currently adding and reviewing functionality of several operators... we should probably expand this section out into greater detail with better examples]_**
 
 The primary operators currently supported are : 
 
-* $eq - filter for document(s) with property of (strict) equality
-* $aeq - filter for document(s) with property of abstract (loose) equality
-* $dteq - filter for document(s) with date property equal to provided date value
-* $gt - filter for document(s) with property greater than provided value
-* $gte - filter for document(s) with property greater or equal to provided value
-* $lt - filter for document(s) with property less than provided value
-* $lte - filter for document(s) with property less than or equal to provided value
-* $between - filter for documents(s) with property between provided vals
-* $ne - filter for document(s) with property not equal to provided value
-* $regex - filter for document(s) with property matching provided regular expression
-* $in - filter for document(s) with property matching any of the provided array values.
-* $nin - filter for document(s) with property not matching any of the provided array values.
-* $keyin - (subobject query?) filter for document(s) whose (object?) property has provided property name defined
-* $nkeyin - (subobject query?) filter for document(s) whose (object?) property does not have provided property name defined
-* $definedin - (subobject query?) filter for document(s) whos (object?) property has provided property defined
-* $undefinedin - (subobject query?) filter for document(s) whos (object?) property does not have provided property defined
-* $contains - filter for document(s) with property containing the provided value
-* $containsAny - filter for document(s) with property containing any of the provided values
-* $containsNone - filter for documents(s) with property containing none of the provided values
-* $and - filter for documents which meet all nested subexpressions
-* $or - filter for documents which meet any of the nested subexpressions
-
-### Features which support 'find' queries
-These operators can be used to compose find filter objects which can be used within : 
-* Collection find()
-* Collection findOne()
-* (chained) Resultset find()
-* Collection Transforms
-* DynamicView applyFind()
-
-### 'Find' Operator Examples : 
-
-$eq / $ne : 
+**$eq** - filter for document(s) with property of (strict) equality
 ```javascript
 // explicit
 var results = coll.find({'Name': { '$eq' : 'Odin' }});
 
 // implicit (assumes equality operator)
 results = coll.find({'Name': 'Odin'});
-
+```
+**$ne** - filter for document(s) with property not equal to provided value
+```javascript
 // not equal test
 results = coll.find({'legs': { '$ne' : 8 }});
 ```
-$regex:
+**$aeq** - filter for document(s) with property of abstract (loose) equality
+```javascript
+// will match documents with age of '20' or 20
+results = coll.find(age: {$aeq: 20});
+```
+**$dteq** - filter for document(s) with date property equal to provided date value
+```javascript
+```
+**$gt** - filter for document(s) with property greater than provided value
+```javascript
+var results = coll.find({'age': {'$gt': 40}});
+```
+**$gte** - filter for document(s) with property greater or equal to provided value
+```javascript
+var results = coll.find({'age': {'$gte': 40}});
+```
+**$lt** - filter for document(s) with property less than provided value
+```javascript
+var results = coll.find({'age': {'$lt': 40}});
+```
+**$lte** - filter for document(s) with property less than or equal to provided value
+```javascript
+var results = coll.find({'age': {'$lte': 40}});
+```
+**$between** - filter for documents(s) with property between provided vals
+```javascript
+// match users with count value between 50 and 75
+var results = users.find({ count : { '$between': [50, 75] });
+```
+**$regex** - filter for document(s) with property matching provided regular expression
+>_If using regex operator within a named transform or dynamic view filter, it is best to use the latter two examples since raw regex does not seem to serialize/deserialize well._
 ```javascript
 // pass in raw regex
 var results = coll.find({'Name': { '$regex' : /din/ }});
@@ -91,11 +91,9 @@ results = coll.find({'Name': { '$regex': 'din' }});
 // or pass in [pattern, options] string array
 results = coll.find({'Name': { '$regex': ['din', 'i'] }});
 ```
-> _If using regex operator within a named transform or dynamic view filter, it is best to use the latter two examples since raw regex does not seem to serialize/deserialize well._
 
-$in:
+**$in** - filter for document(s) with property matching any of the provided array values.
 ```javascript
-var users = db.addCollection("users");
 users.insert({ name : 'odin' });
 users.insert({ name : 'thor' });
 users.insert({ name : 'svafrlami' });
@@ -103,15 +101,23 @@ users.insert({ name : 'svafrlami' });
 // match users with name in array set ['odin' or 'thor']
 var results = users.find({ 'name' : { '$in' : ['odin', 'thor'] } });
 ```
-$between
+**$nin** - filter for document(s) with property not matching any of the provided array values.
 ```javascript
-// match users with count value between 50 and 75
-var results = users.find({ count : { '$between': [50, 75] });
 ```
-
-$contains / $containsAny / $containsNone
+**$keyin** - (subobject query?) filter for document(s) whose (object?) property has provided property name defined
 ```javascript
-var users = db.addCollection("users");
+```
+**$nkeyin** - (subobject query?) filter for document(s) whose (object?) property does not have provided property name defined
+```javascript
+```
+**$definedin** - (subobject query?) filter for document(s) whos (object?) property has provided property defined
+```javascript
+```
+**$undefinedin** - (subobject query?) filter for document(s) whos (object?) property does not have provided property defined
+```javascript
+```
+**$contains** - filter for document(s) with property containing the provided value
+```javascript
 users.insert({ name : 'odin', weapons : ['gungnir', 'draupnir']});
 users.insert({ name : 'thor', weapons : ['mjolnir']});
 users.insert({ name : 'svafrlami', weapons : ['tyrfing']});
@@ -119,17 +125,28 @@ users.insert({ name : 'arngrim', weapons : ['tyrfing']});
 
 // returns 'svafrlami' and 'arngrim' documents
 var results = users.find({ 'weapons' : { '$contains' : 'tyrfing' } });
+```
+**$containsAny** - filter for document(s) with property containing any of the provided values
+```javascript
+users.insert({ name : 'odin', weapons : ['gungnir', 'draupnir']});
+users.insert({ name : 'thor', weapons : ['mjolnir']});
+users.insert({ name : 'svafrlami', weapons : ['tyrfing']});
+users.insert({ name : 'arngrim', weapons : ['tyrfing']});
 
 // returns 'svafrlami', 'arngrim', and 'thor' documents
 results = users.find({ 'weapons' : { '$containsAny' : ['tyrfing', 'mjolnir'] } });
+```
+**$containsNone** - filter for documents(s) with property containing none of the provided values
+```javascript
+users.insert({ name : 'odin', weapons : ['gungnir', 'draupnir']});
+users.insert({ name : 'thor', weapons : ['mjolnir']});
+users.insert({ name : 'svafrlami', weapons : ['tyrfing']});
+users.insert({ name : 'arngrim', weapons : ['tyrfing']});
 
 // returns 'svafrlami' and 'arngrim'
 results = users.find({ 'weapons' : { '$containsNone' : ['gungnir', 'mjolnir'] } });
 ```
-
-### Composing Nested Queries
-
-$and : 
+**$and** - filter for documents which meet all nested subexpressions
 ```javascript
 // fetch documents matching both sub-expressions
 var results = coll.find({
@@ -142,8 +159,7 @@ var results = coll.find({
     }]
 });
 ```
-
-$or : 
+**$or** - filter for documents which meet any of the nested subexpressions
 ```javascript
 // fetch documents matching any of the sub-expressions
 var results = coll.find({
@@ -155,6 +171,24 @@ var results = coll.find({
       'Name' : 'Thor'
     }]
 });
+```
+
+### Features which support 'find' queries
+These operators can be used to compose find filter objects which can be used within : 
+* Collection find()
+* Collection findOne()
+* (chained) Resultset find()
+* Collection Transforms
+* DynamicView applyFind()
+
+### Composing Nested Queries
+
+$and : 
+```javascript
+```
+
+$or : 
+```javascript
 ```
 
 ### Programmatic query examples
