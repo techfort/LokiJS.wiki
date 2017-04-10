@@ -126,7 +126,8 @@ var result = categories.find({column: { $nkeyin: { title: 'anything'} }});
 **$undefinedin** -  filter for document(s) whose property value is defined in the provided hash object as a value other than **_undefined_**. [#285](https://github.com/techfort/LokiJS/issues/285)
 ```javascript
 ```
-**$contains** - filter for document(s) with property containing the provided value. ( [commit](https://github.com/techfort/LokiJS/pull/120/commits/1f08433203554ccf00b381cbea4e72e25e62d5da) )
+**$contains** - filter for document(s) with property containing the provided value. ( [commit](https://github.com/techfort/LokiJS/pull/120/commits/1f08433203554ccf00b381cbea4e72e25e62d5da), [#205](https://github.com/techfort/LokiJS/issues/205) )
+
 When typepof property is : 
 string: it will do a substring match for your string (indexOf)
 array:  it will check for 'value' existence in that array (indexOf) 
