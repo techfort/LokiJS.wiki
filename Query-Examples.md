@@ -127,11 +127,11 @@ var result = categories.find({column: { $nkeyin: { title: 'anything'} }});
 ```javascript
 ```
 **$contains** - filter for document(s) with property containing the provided value. ( [commit](https://github.com/techfort/LokiJS/pull/120/commits/1f08433203554ccf00b381cbea4e72e25e62d5da), [#205](https://github.com/techfort/LokiJS/issues/205) )
+>When typepof property is : 
+>- string: it will do a substring match for your string (indexOf)
+>- array:  it will check for 'value' existence in that array (indexOf) 
+>- object: it will check to see if your 'value' is a defined property of that object
 
-When typepof property is : 
-string: it will do a substring match for your string (indexOf)
-array:  it will check for 'value' existence in that array (indexOf) 
-object: it will check to see if your 'value' is a defined property in the object 'value' passed.
 ```javascript
 users.insert({ name : 'odin', weapons : ['gungnir', 'draupnir']});
 users.insert({ name : 'thor', weapons : ['mjolnir']});
