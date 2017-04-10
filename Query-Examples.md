@@ -39,24 +39,32 @@ The primary operators currently supported are :
 
 **$eq** - filter for document(s) with property of (strict) equality
 ```javascript
-// explicit
-var results = coll.find({'Name': { '$eq' : 'Odin' }});
+// implicit (assumes $eq operator)
+var results = coll.find({'Name': 'Odin'});
 
-// implicit (assumes equality operator)
-results = coll.find({'Name': 'Odin'});
+// explicit $eq
+results = coll.find({'Name': { '$eq' : 'Odin' }});
 ```
 **$ne** - filter for document(s) with property not equal to provided value
 ```javascript
 // not equal test
-results = coll.find({'legs': { '$ne' : 8 }});
+var results = coll.find({'legs': { '$ne' : 8 }});
 ```
 **$aeq** - filter for document(s) with property of abstract (loose) equality
 ```javascript
 // will match documents with age of '20' or 20
-results = coll.find(age: {$aeq: 20});
+var results = coll.find(age: {$aeq: 20});
 ```
 **$dteq** - filter for document(s) with date property equal to provided date value
 ```javascript
+var dt1 = new Date("1/1/2017");
+var dt2 = new Date("1/1/2017");
+
+items.insert({ name : 'mjolnir', created: dt1 });
+items.insert({ name : 'gungnir', created: dt2 });
+
+// returns both of the above inserted documents
+var results = items.find({ created: { $dteq: new Date("1/1/2017") } });
 ```
 **$gt** - filter for document(s) with property greater than provided value
 ```javascript
@@ -114,6 +122,7 @@ var results = users.find({ 'name' : { '$nin' : ['odin', 'thor'] } });
 ```javascript
 categories.insert({ name: 'Title', column: 'title'})
 
+// since the op doesn't use the title value, this is most effective with existing objects
 var result = categories.find({column: { $keyin: { title: 'anything'} }});
 ```
 **$nkeyin** - filter for document(s) whose property value is not defined in the provided hash object keys. **_(Equivalent to $nin: Object.keys(hashObject))_** ( [#362](https://github.com/techfort/LokiJS/issues/362), [#365](https://github.com/techfort/LokiJS/issues/365) )
@@ -122,9 +131,23 @@ var result = categories.find({column: { $nkeyin: { title: 'anything'} }});
 ```
 **$definedin** - filter for document(s) whose property value is defined in the provided hash object as a value other than **_undefined_**. [#285](https://github.com/techfort/LokiJS/issues/285)
 ```javascript
+items.insert({ name : 'mjolnir', owner: 'thor', maker: 'dwarves' });
+items.insert({ name : 'gungnir', owner: 'odin', maker: 'elves' });
+items.insert({ name : 'tyrfing', owner: 'Svafrlami', maker: 'dwarves' });
+items.insert({ name : 'draupnir', owner: 'odin', maker: 'elves' });
+
+// returns gungnir and draupnir.  similar to $keyin, the value ('rule') is not used by the op
+var results = items.find({maker: { $efinedin: { elves: 'rule' } } });
 ```
-**$undefinedin** -  filter for document(s) whose property value is defined in the provided hash object as a value other than **_undefined_**. [#285](https://github.com/techfort/LokiJS/issues/285)
+**$undefinedin** -  filter for document(s) whose property value is not defined in the provided hash object or defined but is **_undefined_**. [#285](https://github.com/techfort/LokiJS/issues/285)
 ```javascript
+items.insert({ name : 'mjolnir', owner: 'thor', maker: 'dwarves' });
+items.insert({ name : 'gungnir', owner: 'odin', maker: 'elves' });
+items.insert({ name : 'tyrfing', owner: 'Svafrlami', maker: 'dwarves' });
+items.insert({ name : 'draupnir', owner: 'odin', maker: 'elves' });
+
+// returns mjolnir and tyrfing where the 'dwarves' val is not a property on our passed object
+var results = items.find({maker: { $undefinedin: { elves: 'rule' } } });
 ```
 **$contains** - filter for document(s) with property containing the provided value. ( [commit](https://github.com/techfort/LokiJS/pull/120/commits/1f08433203554ccf00b381cbea4e72e25e62d5da), [#205](https://github.com/techfort/LokiJS/issues/205) )
 >When typepof property is : 
@@ -259,7 +282,7 @@ The core 'find' and 'where' functionality are two of the main building blocks th
 * map - maps into a new anonymous collection, provide this with a map function
 * mapReduce - allows you to specify both a map function and a reduce function on the current resultset data.
 * eqJoin - Left joining two sets of data. Join keys can be defined or calculated properties
-* transform - at the resultset level, this requires a raw transform array. When beginning a chain, a named or raw transform may be passed in to the chain method.  See 'Collection Transforms' wiki page for more details.
+* transform - at the resultset level, this requires a raw transform array. When beginning a chain, a named or raw transform may be passed in to the chain method.  (See the ['Collection Transforms'](https://github.com/techfort/LokiJS/wiki/Collection-Transforms) wiki page for more details.)
 
 An example making better use of chaining might be the following : 
 
@@ -290,7 +313,7 @@ The advantage being if the base resulset query was time consuming, your subseque
 
 Retaining the resultset (even when not branching) can be done to break up a chain into several parts if you need to examine data() or document counts at various stages in the chain.
 
-### Strategies for determining which methods to use
+### Summary
 
 Wherever possible, use 'Find' queries over 'Where' queries.  'Find' queries are able to utilize indexes if they are applied and are relevant to your query.
 
