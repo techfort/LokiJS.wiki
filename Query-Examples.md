@@ -110,20 +110,20 @@ users.insert({ name : 'svafrlami' });
 // match users with name not in array set ['odin' or 'thor'] (svafrlami doc only)
 var results = users.find({ 'name' : { '$nin' : ['odin', 'thor'] } }); 
 ```
-**$keyin** - filter for document(s) whose property value is defined in the provided hash object keys.  **_(Equivalent to $in: Object.keys(hashObject))_** (#362, #365)
+**$keyin** - filter for document(s) whose property value is defined in the provided hash object keys.  _(Equivalent to $in: Object.keys(hashObject))_ ( [#362](https://github.com/techfort/LokiJS/issues/362), [#365](https://github.com/techfort/LokiJS/issues/365) )
 ```javascript
 categories.insert({ name: 'Title', column: 'title'})
 
 var result = categories.find({column: { $keyin: { title: 'anything'} }});
 ```
-**$nkeyin** - filter for document(s) whose property value is not defined in the provided hash object keys. **_(Equivalent to $nin: Object.keys(hashObject))_** (#362, #365)
+**$nkeyin** - filter for document(s) whose property value is not defined in the provided hash object keys. **_(Equivalent to $nin: Object.keys(hashObject))_** ( [#362](https://github.com/techfort/LokiJS/issues/362), [#365](https://github.com/techfort/LokiJS/issues/365) )
 ```javascript
 var result = categories.find({column: { $nkeyin: { title: 'anything'} }});
 ```
-**$definedin** - filter for document(s) whose property value is defined in the provided hash object as a value other than **_undefined_**. (#285)
+**$definedin** - filter for document(s) whose property value is defined in the provided hash object as a value other than **_undefined_**. [#285](https://github.com/techfort/LokiJS/issues/285)
 ```javascript
 ```
-**$undefinedin** -  filter for document(s) whose property value is defined in the provided hash object as a value other than **_undefined_**. (#285)
+**$undefinedin** -  filter for document(s) whose property value is defined in the provided hash object as a value other than **_undefined_**. [#285](https://github.com/techfort/LokiJS/issues/285)
 ```javascript
 ```
 **$contains** - filter for document(s) with property containing the provided value
