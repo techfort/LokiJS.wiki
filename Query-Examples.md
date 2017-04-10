@@ -126,7 +126,11 @@ var result = categories.find({column: { $nkeyin: { title: 'anything'} }});
 **$undefinedin** -  filter for document(s) whose property value is defined in the provided hash object as a value other than **_undefined_**. [#285](https://github.com/techfort/LokiJS/issues/285)
 ```javascript
 ```
-**$contains** - filter for document(s) with property containing the provided value
+**$contains** - filter for document(s) with property containing the provided value. 
+When typepof property is : 
+string: it will do a substring match for your string (indexOf)
+array:  it will check for 'value' existence in that array (indexOf) 
+object: it will check to see if your 'value' is a defined property in the object 'value' passed.
 ```javascript
 users.insert({ name : 'odin', weapons : ['gungnir', 'draupnir']});
 users.insert({ name : 'thor', weapons : ['mjolnir']});
