@@ -110,16 +110,20 @@ users.insert({ name : 'svafrlami' });
 // match users with name not in array set ['odin' or 'thor'] (svafrlami doc only)
 var results = users.find({ 'name' : { '$nin' : ['odin', 'thor'] } }); 
 ```
-**$keyin** - (subobject query?) filter for document(s) whose (object?) property has provided property name defined
+**$keyin** - filter for document(s) whose property value is defined in the provided hash object keys.  **_(Equivalent to $in: Object.keys(hashObject))_** (#362, #365)
+```javascript
+categories.insert({ name: 'Title', column: 'title'})
+
+var result = categories.find({column: { $keyin: { title: 'anything'} }});
+```
+**$nkeyin** - filter for document(s) whose property value is not defined in the provided hash object keys. **_(Equivalent to $nin: Object.keys(hashObject))_** (#362, #365)
+```javascript
+var result = categories.find({column: { $nkeyin: { title: 'anything'} }});
+```
+**$definedin** - filter for document(s) whose property value is defined in the provided hash object as a value other than **_undefined_**. (#285)
 ```javascript
 ```
-**$nkeyin** - (subobject query?) filter for document(s) whose (object?) property does not have provided property name defined
-```javascript
-```
-**$definedin** - (subobject query?) filter for document(s) whos (object?) property has provided property defined
-```javascript
-```
-**$undefinedin** - (subobject query?) filter for document(s) whos (object?) property does not have provided property defined
+**$undefinedin** -  filter for document(s) whose property value is defined in the provided hash object as a value other than **_undefined_**. (#285)
 ```javascript
 ```
 **$contains** - filter for document(s) with property containing the provided value
@@ -154,12 +158,39 @@ results = users.find({ 'weapons' : { '$containsNone' : ['gungnir', 'mjolnir'] } 
 ```
 **$type** - filter for documents which have a property of a specified type
 ```javascript
+users.insert([
+  { name: 'odin', weapons: ['gungnir', 'draupnir'] },
+  { name: 'thor', weapons: 'mjolnir' },
+  { name: 'svafrlami', weapons: ['tyrfing'] },
+  { name: 'arngrim', weapons: ['tyrfing'] }
+]);
+
+// returns docs with (non-array) string value for 'weapons' (mjolnir)
+var results = users.find({ 'weapons' : { '$type' : 'string' } });
 ```
-**$size** - (need clarification) filter for documents which have array property of specified length
+**$size** - filter for documents which have array property of specified size. _(does not work for strings)_
 ```javascript
+users.insert([
+  { name: 'odin', weapons: ['gungnir', 'draupnir'] },
+  { name: 'thor', weapons: 'mjolnir' },
+  { name: 'svafrlami', weapons: ['tyrfing'] },
+  { name: 'arngrim', weapons: ['tyrfing'] }
+]);
+
+// returns docs where 'weapons' are 2-element arrays (odin)
+var results = users.find({ 'weapons' : { '$size' : 2 } });
 ```
-**$len** - (need clarification)
+**$len** - filter for documents which have string property of specified length.
 ```javascript
+users.insert([
+  { name: 'odin', weapons: ['gungnir', 'draupnir'] },
+  { name: 'thor', weapons: 'mjolnir' },
+  { name: 'svafrlami', weapons: ['tyrfing'] },
+  { name: 'arngrim', weapons: ['tyrfing'] }
+]);
+
+// returns docs where 'name' is a 9 character string (svafrllami)
+var results = users.find({ 'name' : { '$len' : 9 } });
 ```
 **$and** - filter for documents which meet all nested subexpressions
 ```javascript
