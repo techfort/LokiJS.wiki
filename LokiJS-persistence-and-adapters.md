@@ -33,6 +33,18 @@ const lfsa = require('../src/loki-fs-structured-adapter.js');
 
 var adapter = new lfsa();
 var db = new loki('sandbox.db', { adapter : adapter});
+var coll = db.addCollection("test");
+
+coll.insert({a:1, b:2});
+
+db.saveDatabase(function(err) {
+  if (!err) {
+    console.log('database saved');
+  }
+  else {
+    console.log(err);
+  }
+});
 ```
 
 # Web QuickStart
