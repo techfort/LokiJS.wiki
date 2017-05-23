@@ -27,7 +27,7 @@ If you expect your database to grow over 100mb or you experience slow save speed
 
 An example using this LokiFsStructuredAdapter might look like :
 ```javascript
-var loki = require('../src/lokijs.js');
+const loki = require("lokijs");
 var lfsa = require('../src/loki-fs-structured-adapter.js');
 var adapter = new lfsa();
 
