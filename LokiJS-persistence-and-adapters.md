@@ -9,6 +9,18 @@ If you are using lokijs in a node environment, we will automatically detect and 
 var loki = require("../src/lokijs.js");
 var db = new loki("test.db");
 
+var coll = db.addCollection("test");
+coll.insert({a:1, b:2});
+
+db.saveDatabase(function(err) {
+  if (!err) {
+    console.log('database saved');
+  }
+  else {
+    console.log(err);
+  }
+});
+
 ```
 
 If you expect your database to grow over 100mb or you experience slow save speeds you might to use our more high-performance LokiFsStructuredAdapter. This adapter utilitizes es6 generator iterators and node streams to stream the database line by line.  It will also save each collection into its own file with a file name derived from the base name.  This database should scale to support databases just under 1 gb on the default node heap allocation of 1.4gb.  Increasing heap allocation, you can push this limit further. 
