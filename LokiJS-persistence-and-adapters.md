@@ -7,9 +7,10 @@ An important distinction between an in-memory database like lokijs and tradition
 If you are using lokijs in a node environment, we will automatically detect and use the built-in LokiFsAdapter without your needing to provide an adapter.
 ```javascript
 const loki = require("lokijs");
-var db = new loki("test.db");
 
+var db = new loki("test.db");
 var coll = db.addCollection("test");
+
 coll.insert({a:1, b:2});
 
 db.saveDatabase(function(err) {
