@@ -89,7 +89,9 @@ var results = users.find({ count : { '$between': [50, 75] });
 ```
 **$regex** - filter for document(s) with property matching provided regular expression
 >_If using regex operator within a named transform or dynamic view filter, it is best to use the latter two examples since raw regex does not seem to serialize/deserialize well._
+
 ```javascript
+
 // pass in raw regex
 var results = coll.find({'Name': { '$regex' : /din/ }});
 
@@ -98,6 +100,7 @@ results = coll.find({'Name': { '$regex': 'din' }});
 
 // or pass in [pattern, options] string array
 results = coll.find({'Name': { '$regex': ['din', 'i'] }});
+
 ```
 
 **$in** - filter for document(s) with property matching any of the provided array values.
@@ -185,6 +188,7 @@ users.insert({ name : 'arngrim', weapons : ['tyrfing']});
 results = users.find({ 'weapons' : { '$containsNone' : ['gungnir', 'mjolnir'] } });
 ```
 **$type** - filter for documents which have a property of a specified type
+
 ```javascript
 users.insert([
   { name: 'odin', weapons: ['gungnir', 'draupnir'] },
@@ -196,6 +200,16 @@ users.insert([
 // returns docs with (non-array) string value for 'weapons' (mjolnir)
 var results = users.find({ 'weapons' : { '$type' : 'string' } });
 ```
+
+**$finite** - filter for documents with property which is numeric or non-numeric.
+
+```javascript
+
+// return all docs where isFinite(doc.age) === true
+var results = users.find({ age: { $finite: true }});
+
+```
+
 **$size** - filter for documents which have array property of specified size. _(does not work for strings)_
 ```javascript
 users.insert([
