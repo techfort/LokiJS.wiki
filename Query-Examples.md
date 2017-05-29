@@ -239,18 +239,18 @@ var results = users.find({ 'name' : { '$len' : 9 } });
 // fetch documents matching both sub-expressions
 var results = coll.find({
   '$and': [{ 
-      'Age' : {
+      'age' : {
         '$gt': 30
       }
     },{
-      'Name' : 'Thor'
+      'name' : 'Thor'
     }]
 });
 
 // alternative 'implicit' syntax :
 results = coll.find({
-  Age: { $gt: 30 },
-  Name: 'Thor'
+  age: { $gt: 30 },
+  name: 'Thor'
 });
 ```
 
@@ -259,11 +259,11 @@ results = coll.find({
 // fetch documents matching any of the sub-expressions
 var results = coll.find({
   '$or': [{ 
-      'Age' : {
+      'age' : {
         '$gte': '40'
       }
     },{
-      'Name' : 'Thor'
+      'name' : 'Thor'
     }]
 });
 ```
