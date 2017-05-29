@@ -134,6 +134,8 @@ An example using the LokiPartitioningAdapter along with LokiIndexedAdapter might
 ```
 ```javascript
 var idbAdapter = new LokiIndexedAdapter();
+
+// use paging only if you expect a single collection to be over 50 megs or so
 var pa = new loki.LokiPartitioningAdapter(idbAdapter, { paging: true });
 
 var db = new loki('test.db', { 
