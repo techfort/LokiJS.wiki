@@ -81,7 +81,7 @@ users.insert({ name: 'ratatosk', email: 'rata@tosk.r', age: 10320 });
 console.log(dv.data());
 ```
 
-Create views:
+'Where' filter functions:
 ```javascript
 function ageView(obj){
   return obj.age > 30;
@@ -93,12 +93,8 @@ function aCustomFilter(obj){
 
 // test the filters
 var result = users.where(ageView);
-var anotherResult = users.where(aCustomFilter);  
+var anotherResult = users.where(aCustomFilter);
 
-// you can also store the view, without running it but for later usage
-users.storeView('ageView', ageView);
-// then
-users.view('ageView');
 ```
 
 Map Reduce (live example on [lokijs.org](http://lokijs.org/#/demo) ):
@@ -137,3 +133,24 @@ users.chain()
   .data()
 
 ```
+
+Simple named transform :
+
+```javascript
+users.addTransform('progeny', [
+  {
+    type: 'find',
+    value: {
+      'age': {'$lte': 40}
+    }
+  },
+  {
+    type: 'simplesort',
+    property: 'age',
+    desc: true
+  }
+]);
+
+var results = users.chain('progeny').data();
+```
+
