@@ -246,7 +246,14 @@ var results = coll.find({
       'Name' : 'Thor'
     }]
 });
+
+// alternative 'implicit' syntax :
+results = coll.find({
+  Age: { $gt: 30 },
+  Name: 'Thor'
+});
 ```
+
 **$or** - filter for documents which meet any of the nested subexpressions
 ```javascript
 // fetch documents matching any of the sub-expressions
