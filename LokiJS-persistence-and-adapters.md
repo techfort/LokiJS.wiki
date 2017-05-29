@@ -76,7 +76,7 @@ function databaseInitialize() {
   }
 
   // log some random event data as part of our example
-  log.add({ event: 'dbinit', dt: (new Date()).getTime() });
+  log.insert({ event: 'dbinit', dt: (new Date()).getTime() });
 }
 
 ```
