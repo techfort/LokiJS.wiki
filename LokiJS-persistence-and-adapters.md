@@ -61,7 +61,7 @@ const lfsa = require('../src/loki-fs-structured-adapter.js');
 
 var adapter = new lfsa();
 var db = new loki('sandbox.db', { 
-  adapter : adapter
+  adapter : adapter,
   autoload: true,
   autoloadCallback : databaseInitialize,
   autosave: true, 
@@ -136,7 +136,13 @@ An example using the LokiPartitioningAdapter along with LokiIndexedAdapter might
 var idbAdapter = new LokiIndexedAdapter();
 var pa = new loki.LokiPartitioningAdapter(idbAdapter, { paging: true });
 
-var db = new loki('test.db', { adapter: pa });
+var db = new loki('test.db', { 
+  adapter: pa,
+  autoload: true,
+  autoloadCallback : databaseInitialize,
+  autosave: true, 
+  autosaveInterval: 4000
+});
 ```
 
 # Description of LokiNativescriptAdapter
