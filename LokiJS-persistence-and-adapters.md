@@ -52,7 +52,7 @@ function runProgramLogic() {
 
 ```
 
-If you expect your database to grow over 100mb or you experience slow save speeds you might to use our more high-performance LokiFsStructuredAdapter. This adapter utilitizes es6 generator iterators and node streams to stream the database line by line.  It will also save each collection into its own file with a file name derived from the base name.  This database should scale to support databases just under 1 gb on the default node heap allocation of 1.4gb.  Increasing heap allocation, you can push this limit further. 
+If you expect your database to grow over 100mb or you experience slow save speeds you might to use our more high-performance LokiFsStructuredAdapter. This adapter utilitizes es6 generator iterators and node streams to stream the database line by line.  It will also save each collection into its own file (partitioned) with a file name derived from the base name.  This database should scale to support databases just under 1 gb on the default node heap allocation of 1.4gb.  Increasing heap allocation, you can push this limit further. 
 
 ### An example using fastest and most scalable LokiFsStructuredAdapter (for nodejs) might look like : 
 ```javascript
@@ -87,12 +87,12 @@ If you are using lokijs in a web environment, we will automatically use the buil
 <script src="../../src/lokijs.js"></script>
 ```
 
-Example constructing loki for in-memory only or manual save/load (with default localStorage adapter) :
+### Example constructing loki for in-memory only or manual save/load (with default localStorage adapter) :
 ```javascript
 var loki = new loki("test.db");
 ```
 
-Example constructing loki for autoload/autosave (with default localStorage adapter) : 
+## Example constructing loki for autoload/autosave (with default localStorage adapter) : 
 ```javascript
 var loki = new loki("quickstart.db", {
   autoload: true,
@@ -109,7 +109,9 @@ function databaseInitialize() {
 
 ```
 
-If you expect your database to grow up to 60megs you might want to use our LokiIndexedAdapter which can save to IndexedDb, if your browser supports it.  More information follows on this adapter but here is how to get started quickly with this adapter :
+If you expect your database to grow up to 60megs you might want to use our LokiIndexedAdapter which can save to IndexedDb, if your browser supports it.  
+
+### Example using more scalable LokiIndexedAdapter : 
 ```
 <script src="../../src/lokijs.js"></script>
 <script src="../../src/loki-indexed-adapter.js"></script>
@@ -127,7 +129,8 @@ var db = new loki("test.db", {
 
 If you expect your database to grow over 60megs things start to get browser dependent.  To provide singular guidance and since Chrome is the most popular web browser you will want to employ our LokiPartitioningAdapter in addition to our LokiIndexedAdapter.  To sum up as briefly as possible, this will divide collections into their own files and if a collection exceeds 25megs (customizable) it will subdivide into separate pages(files).  This allows our indexed db adapter to accomplish a single database save/load using many key/value pairs.  This adapter will allow scaling up to around 300mb or so in current testing.  
 
-An example using the LokiPartitioningAdapter along with LokiIndexedAdapter might appear as :
+### An example using the LokiPartitioningAdapter along with LokiIndexedAdapter might appear as :
+
 ```
 <script src="../../src/lokijs.js"></script>
 <script src="../../src/loki-indexed-adapter.js"></script>
