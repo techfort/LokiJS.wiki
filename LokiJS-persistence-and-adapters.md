@@ -92,7 +92,7 @@ If you are using lokijs in a web environment, we will automatically use the buil
 var loki = new loki("test.db");
 ```
 
-## Example constructing loki for autoload/autosave (with default localStorage adapter) : 
+### Example constructing loki for autoload/autosave (with default localStorage adapter) : 
 ```javascript
 var loki = new loki("quickstart.db", {
   autoload: true,
