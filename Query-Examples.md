@@ -5,7 +5,7 @@
 > https://github.com/techfort/LokiJS/blob/master/examples/quickstart-transforms.js
 > https://github.com/techfort/LokiJS/blob/master/examples/quickstart-transforms.js
 
-> For persistence examples we have node quickstarts in the above directory and web quickstarts available within [Loki Sandbox](https://rawgit.com/techfort/LokiJS/master/examples/sandbox/LokiSandbox.htm).
+> For persistence examples we have numbered node quickstarts in the [examples folder](https://github.com/techfort/LokiJS/tree/master/examples) and web quickstart gists available within [Loki Sandbox](https://rawgit.com/techfort/LokiJS/master/examples/sandbox/LokiSandbox.htm).
 
 ### Designing Queries
 
