@@ -1,3 +1,12 @@
+### Note: we now have several quickstart examples in the 'examples' subfolder of this repository.
+
+> https://github.com/techfort/LokiJS/blob/master/examples/quickstart-core.js and
+> https://github.com/techfort/LokiJS/blob/master/examples/quickstart-chaining.js
+> https://github.com/techfort/LokiJS/blob/master/examples/quickstart-transforms.js
+> https://github.com/techfort/LokiJS/blob/master/examples/quickstart-transforms.js
+
+> For persistence examples we have node quickstarts in the above directory and web quickstarts available within [Loki Sandbox](https://rawgit.com/techfort/LokiJS/master/examples/sandbox/LokiSandbox.htm).
+
 ### Designing Queries
 
 LokiJS has evolved several mechanisms for querying the database.  At the highest level of abstraction, let us divide the methods into these categories : 
