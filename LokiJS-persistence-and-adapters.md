@@ -96,7 +96,7 @@ var loki = new loki("test.db");
 
 ### Example constructing loki for autoload/autosave (with default localStorage adapter) : 
 ```javascript
-var loki = new loki("quickstart.db", {
+var db = new loki("quickstart.db", {
   autoload: true,
   autoloadCallback : databaseInitialize,
   autosave: true, 
