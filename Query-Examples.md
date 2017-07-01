@@ -3,7 +3,7 @@
 > https://github.com/techfort/LokiJS/blob/master/examples/quickstart-core.js and
 > https://github.com/techfort/LokiJS/blob/master/examples/quickstart-chaining.js
 > https://github.com/techfort/LokiJS/blob/master/examples/quickstart-transforms.js
-> https://github.com/techfort/LokiJS/blob/master/examples/quickstart-transforms.js
+> https://github.com/techfort/LokiJS/blob/master/examples/quickstart-dynview.js
 
 > For persistence examples we have numbered node quickstarts in the [examples folder](https://github.com/techfort/LokiJS/tree/master/examples) and web quickstart gists available within [Loki Sandbox](https://rawgit.com/techfort/LokiJS/master/examples/sandbox/LokiSandbox.htm).
 
