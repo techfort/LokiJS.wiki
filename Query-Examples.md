@@ -92,7 +92,7 @@ var results = coll.find({'age': {'$lte': 40}});
 **$between** - filter for documents(s) with property between provided vals
 ```javascript
 // match users with count value between 50 and 75
-var results = users.find({ count : { '$between': [50, 75] });
+var results = users.find({ count : { '$between': [50, 75] }});
 ```
 **$regex** - filter for document(s) with property matching provided regular expression
 >_If using regex operator within a named transform or dynamic view filter, it is best to use the latter two examples since raw regex does not seem to serialize/deserialize well._
