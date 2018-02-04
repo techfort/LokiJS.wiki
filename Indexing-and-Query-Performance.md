@@ -50,13 +50,29 @@ Loki would prefer to deal with pure clean data but has had to evolve to support 
 ### 'Where' filters
 'Where' filters (javascript filter functions) should be used sparingly if performance is of concern.  It is unable to utilize indexes, so performance will be no better than an unindexed find, and depending on the complexity of your filter function even less so.  Unindex queries and where filters always require a full array scan but they can be useful if thousands of ops/sec are sufficient or if used later in a query chain or dynamic view filter pipeline with less penalty.
 
+## Indexing in Query chains
 The Resultset class introduced method chaining as an option for querying.  You might use this method chaining to apply several find operations in succession or mix find(), where(), and sort() operations into a sequential chained pipe.  For simplicity, an example of this might be (where users is a collection object) :
 
 ```javascript
     users.chain().find(queryObj).where(queryFunc).simplesort('name').data();
 ```
 
-Examining this statement, if queryObj (a mongo-style query object) were { 'age': { '$gt': 30 } }, then that age column would be best to apply an index on, and that find() chain operation should come first in the chain.  In chained operations, only the first chained operation can utilize the indexes for filtering.  If it filtered out a sufficient number of records, the impact of the (where) query function will be less.  The overhead of maintaining the filtered result set reduces performance by about 20% over collection.find, but they enable much more versatility.  In our benchmarks this is still about _400k ops/sec_.
+Examining this statement, if queryObj (a mongo-style query object) were { 'age': { '$gt': 30 } }, then that age column would be best to apply an index on, and that find() chain operation should come first in the chain.  In chained operations, only the first chained filter can utilize the indexes for filtering.  If it filtered out a sufficient number of records, the impact of the (where) query function will be less.  The overhead of maintaining the filtered result set reduces performance by about 20% over collection.find, but they enable much more versatility.  In our benchmarks this is still about _400k ops/sec_.
+
+## Indexes and sorting
+When no filters are applied and a binary exists on (for example) a 'name' property, the following can fully utilize the binary index : 
+```javascript
+coll.chain().simplesort('name').data();
+```
+If filtering has occurred we will detect whether we can leverage the index within an 'index intersect' algorithm to speed up the sorting over a typical loki sort.  This 'index intersect' algorithm will only be enabled if your resultset has more than 10% of the total documents within its resultset, otherwise a standard loki result will be determined to be the fastest method.
+
+Loki sorting is used not just for sorting but for building the binary indices, but if you do not need it's more unified sorting across mixed types, you might be able to shave some milliseconds off your sort call by calling : 
+```javascript
+coll.chain().simplesort('name', { useJavascriptSorting: true }).data();
+```
+Which (if a binary index exists on that 'name' column) we will use array intersect algorithm unless resultset has 10% or less total document count, at which point we will fallback to javascript sorting on the column passed to simplesort.
+
+## Dynamic View pipelines
 
 Dynamic Views behave similarly to resultsets in that you want to utilize an index, your first filter must be applied using
 
