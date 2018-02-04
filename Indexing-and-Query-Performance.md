@@ -48,7 +48,7 @@ Loki would prefer to deal with pure clean data but has had to evolve to support 
 - $finite op can be used to filter out results which are either 'number-like' or 'non-number-like'
 
 ### 'Where' filters
-'Where' filters (javascript filter functions) should be used sparingly if performance is of concern.  It is unable to utilize indexes, so performance will be no better than an unindexed find, and depending on the complexity of your filter function even less so.  Unindex queries and where filters always require a full array scan but they can be useful if thousands of ops/sec are sufficient or if used later in a query chain or dynamic view filter pipeline with less penalty.
+'Where' filters (javascript filter functions) should be used sparingly if performance is of concern.  They are unable to utilize indexes, so performance will be no better than an unindexed find, and depending on the complexity of your filter function even less so.  Unindex queries and where filters always require a full array scan but they can be useful if thousands of ops/sec are sufficient or if used later in a query chain or dynamic view filter pipeline with less penalty.
 
 ### Indexing in Query chains
 The Resultset class introduced method chaining as an option for querying.  You might use this method chaining to apply several find operations in succession or mix find(), where(), and sort() operations into a sequential chained pipe.  For simplicity, an example of this might be (where users is a collection object) :
