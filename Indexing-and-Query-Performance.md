@@ -50,7 +50,7 @@ Loki would prefer to deal with pure clean data but has had to evolve to support 
 ### 'Where' filters
 'Where' filters (javascript filter functions) should be used sparingly if performance is of concern.  It is unable to utilize indexes, so performance will be no better than an unindexed find, and depending on the complexity of your filter function even less so.  Unindex queries and where filters always require a full array scan but they can be useful if thousands of ops/sec are sufficient or if used later in a query chain or dynamic view filter pipeline with less penalty.
 
-## Indexing in Query chains
+### Indexing in Query chains
 The Resultset class introduced method chaining as an option for querying.  You might use this method chaining to apply several find operations in succession or mix find(), where(), and sort() operations into a sequential chained pipe.  For simplicity, an example of this might be (where users is a collection object) :
 
 ```javascript
@@ -59,7 +59,7 @@ The Resultset class introduced method chaining as an option for querying.  You m
 
 Examining this statement, if queryObj (a mongo-style query object) were { 'age': { '$gt': 30 } }, then that age column would be best to apply an index on, and that find() chain operation should come first in the chain.  In chained operations, only the first chained filter can utilize the indexes for filtering.  If it filtered out a sufficient number of records, the impact of the (where) query function will be less.  The overhead of maintaining the filtered result set reduces performance by about 20% over collection.find, but they enable much more versatility.  In our benchmarks this is still about _400k ops/sec_.
 
-## Indexes and sorting
+### Indexes and sorting
 When no filters are applied and a binary exists on (for example) a 'name' property, the following can fully utilize the binary index : 
 ```javascript
 coll.chain().simplesort('name').data();
