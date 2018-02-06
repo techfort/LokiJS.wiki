@@ -64,13 +64,13 @@ When no filters are applied and a binary index exists on (for example) a 'name' 
 ```javascript
 coll.chain().simplesort('name').data();
 ```
-If filtering has occurred we will detect whether we can leverage the index within an 'index intersect' algorithm to speed up the sorting over a typical loki sort.  This 'index intersect' algorithm will only be enabled if your resultset has more than 10% of the total documents within its resultset, otherwise a standard loki result will be determined to be the fastest method.
+If filtering has occurred we will detect whether we can leverage the index within an 'index intersect' algorithm to speed up the sorting over a typical loki sort.  This 'index intersect' algorithm will only be enabled if your resultset has more than 10% of the total documents within its resultset, otherwise a standard loki sort will be determined to be the faster method.  The performance advantages of 'index intersect' are somewhat inversely proportional to your filter quality, so it leverages the binary index to help to reduce 'worst case' sorting penalties.
 
-Loki sorting is used not just for sorting but for building the binary indices, but if you do not need it's more unified sorting across mixed types, you might be able to shave some milliseconds off your sort call by calling : 
+Loki sorting is used not just for sorting but for building the binary indices, but if you do not need it's more unified sorting across mixed types, you might be able to shave additional milliseconds off your sort call by calling : 
 ```javascript
 coll.chain().simplesort('name', { useJavascriptSorting: true }).data();
 ```
-Which (if a binary index exists on that 'name' column) we will use the index intersect algorithm unless resultset has 10% or less total document count, at which point we will fallback to javascript sorting on the column passed to simplesort. If you do not have a binary index applied on that property, we would always use javascript sorting if that option were passed.
+Which (if a binary index exists on that 'name' property) we will use the index intersect algorithm unless resultset has 10% or less total document count, at which point we will fallback to javascript sorting on the property passed to simplesort. If you do not have a binary index applied on that property, we would always use javascript sorting if that option were passed.
 
 ## Dynamic View pipelines
 
