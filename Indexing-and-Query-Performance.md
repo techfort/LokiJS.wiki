@@ -60,7 +60,7 @@ The Resultset class introduced method chaining as an option for querying.  You m
 Examining this statement, if queryObj (a mongo-style query object) were { 'age': { '$gt': 30 } }, then that age column would be best to apply an index on, and that find() chain operation should come first in the chain.  In chained operations, only the first chained filter can utilize the indexes for filtering.  If it filtered out a sufficient number of records, the impact of the (where) query function will be less.  The overhead of maintaining the filtered result set reduces performance by about 20% over collection.find, but they enable much more versatility.  In our benchmarks this is still about _400k ops/sec_.
 
 ### Indexes and sorting
-When no filters are applied and a binary exists on (for example) a 'name' property, the following can fully utilize the binary index : 
+When no filters are applied and a binary index exists on (for example) a 'name' property, the following can fully utilize the binary index : 
 ```javascript
 coll.chain().simplesort('name').data();
 ```
@@ -70,7 +70,7 @@ Loki sorting is used not just for sorting but for building the binary indices, b
 ```javascript
 coll.chain().simplesort('name', { useJavascriptSorting: true }).data();
 ```
-Which (if a binary index exists on that 'name' column) we will use array intersect algorithm unless resultset has 10% or less total document count, at which point we will fallback to javascript sorting on the column passed to simplesort.
+Which (if a binary index exists on that 'name' column) we will use the index intersect algorithm unless resultset has 10% or less total document count, at which point we will fallback to javascript sorting on the column passed to simplesort. If you do not have a binary index applied on that property, we would always use javascript sorting if that option were passed.
 
 ## Dynamic View pipelines
 
