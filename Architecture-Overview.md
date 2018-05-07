@@ -32,17 +32,17 @@ This allows internal and external notification of internal events.  As actions a
 ### Database
 The primary entry point for dealing with Lokijs, this class hosts all others and acts to create, manage, and serialize the database as a single entity.
 
-###Collection
+### Collection
 This is the most important class in Loki, as it maintains all of the documents internally and provides a 'Core API' interface to those documents for querying and document management.  Indexes are maintained, documents are added, updated and removed, meta info is generated, objects cloned, changes are optionally tracked, events established, and documents queried.  
 
-###Resultset
+### Resultset
 This entity primarily establishes a 'state' for queries. Internally, this state is represented as a filtered set of indices to documents of a specific collection.  Resulsets allow mixing mongo filters with filter functions, allowing sorting, limit/offset, query branching, map/reduce, and bulk removal capabilities.  The 'result' of this is the capability to establish complicated query and transformation pipelines. 
 
-###DynamicView
+### DynamicView
 What the Resultset lacks is its dependence on static database state.  Resultset is meant to perform instant action to obtain results or modify the database within the context of its current state.   The DynamicView class attempts to allow query pipelines to remain up-to-date as documents are added, updated, and removed.  By default, its internal resultset will be kept up to date (index set)... if you choose a persistent option during creation, it will keep the actual documents in an internal document array set.
 
-###Persistence Adapters
+### Persistence Adapters
 Loki natively supports filesystem and localStorage within its primary loki.js source file.  To support other storage mechanisms we have created a simple persistence adapter interface.  Loki provides an indexedDB adapter (lokiIndexedAdapter.js) which implements this adapter interface but adapters can be written for a wide variety of storage methods.  Since LokiJS is an in-memory database, it lends itself most to key/value database stores.  This interface may be expanded upon in the future for more granular database or collection level access.
 
-###Autosave Timer
+### Autosave Timer
 An option exists for you to pass into the loki constructor, to perform automatic, periodic database saves (provided changes are pending).  This timer may evolve into a scheduler for other tasks in the future.
