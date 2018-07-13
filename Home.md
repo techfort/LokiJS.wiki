@@ -16,7 +16,7 @@ In a browser or mobile environment you only need to include build/lokijs.min.js
 
 ### 1. Document oriented
 
-Data is stored in as javascript objects, serialized to JSON for disk persistence.
+Data is stored as javascript objects, serialized to JSON for disk persistence.
 
 ### 2. Indexing
 
