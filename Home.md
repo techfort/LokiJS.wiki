@@ -4,7 +4,7 @@
 
 ## Overview
 LokiJS is a document oriented javascript database, somewhat similar to MongoDB. 
-This is only an overview, for full documentation refer to [lokijs.org](http://lokijs.org).
+This is only an overview, for full documentation refer to [techfort.github.io/LokiJS/](http://techfort.github.io/LokiJS/).
 
 It supports indexing, querying and filtering of data collections. 
 LokiJS also supports more advanced features such as mapReduce, transactions and lets you implement custom remote synchronization to save data to a server (or a local file on mobile).
