@@ -187,8 +187,8 @@ items.insert({ name : 'draupnir', owner: 'odin', maker: 'elves' });
 // returns mjolnir and tyrfing where the 'dwarves' val is not a property on our passed object
 var results = items.find({maker: { $undefinedin: { elves: 'rule' } } });
 ```
-**$contains** - filter for document(s) with property containing the provided value. ( [commit](https://github.com/techfort/LokiJS/pull/120/commits/1f08433203554ccf00b381cbea4e72e25e62d5da), [#205](https://github.com/techfort/LokiJS/issues/205) ).  Use this when your property contains an array but your 
-compare value is not an array.
+**$contains** - filter for document(s) with property containing the provided value. ( [commit](https://github.com/techfort/LokiJS/pull/120/commits/1f08433203554ccf00b381cbea4e72e25e62d5da), [#205](https://github.com/techfort/LokiJS/issues/205) ). Use this when your property contains a string/array/object and your 
+compare value is a single value (not an array).
 >When typeof property is : 
 >- string: it will do a substring match for your string (indexOf)
 >- array:  it will check for 'value' existence in that array (indexOf) 
@@ -204,7 +204,7 @@ users.insert({ name : 'arngrim', weapons : ['tyrfing']});
 var results = users.find({ 'weapons' : { '$contains' : 'tyrfing' } });
 ```
 **$containsAny** - filter for document(s) with property containing any of the provided values. 
-Use this when your property contains an array -and- your compare value is an array.
+Use this when your property contains a string/array/object and your compare value is an array.
 >When typeof property is : 
 >- string: it will do a substring match for your string (indexOf)
 >- array:  it will check for 'value' existence in that array (indexOf) 
